@@ -1,6 +1,6 @@
 # Bela Skills
 
-李贝拉 Bela 的 Agent Skill 精选集。24 个 Skill，覆盖选题、口播、视频制作、视觉设计、内容拆解，也收录阅读、沟通和日常工具。
+李贝拉 Bela 的 Agent Skill 精选集。25 个 Skill，覆盖选题、口播、视频制作、视觉设计、内容拆解，也收录阅读、沟通和日常工具。
 
 [![skills.sh](https://skills.sh/b/belalee-ai/bela-skills)](https://skills.sh/belalee-ai/bela-skills)
 
@@ -238,6 +238,7 @@ npx skills add belalee-ai/bela-skills --skill bela-draw-your-font
 | [视频号下载与拆解 · `bela-wechat-channel-video-download-and-analysis`](skills/bela-wechat-channel-video-download-and-analysis/SKILL.md) | 用红狐或乔木下载视频号成片，提取带时间码的口播稿和配图拆解报告，可保存到本地或飞书。 |
 | [视频号口播复刻 · `bela-channels-remake`](skills/bela-channels-remake/SKILL.md) | 沿用参考视频的结构和节奏，重写口播和镜头表（作者工作流）。 |
 | [小红书笔记拆解 · `bela-xhs-analysis`](skills/bela-xhs-analysis/SKILL.md) | 读取并分析单篇小红书笔记，提炼内容结构。 |
+| [长文采集归档 · `bela-article-collection`](skills/bela-article-collection/SKILL.md) | 按给定链接采集 X、微信公众号或博客长文，保留原图和原文链接，英文全文译为中文。确认推荐分类后归档到飞书知识库。 |
 
 <details>
 <summary>拆解与归档：单项安装命令</summary>
@@ -258,6 +259,12 @@ npx skills add belalee-ai/bela-skills --skill bela-channels-remake
 
 ```bash
 npx skills add belalee-ai/bela-skills --skill bela-xhs-analysis
+```
+
+长文采集归档
+
+```bash
+npx skills add belalee-ai/bela-skills --skill bela-article-collection
 ```
 
 </details>
@@ -357,6 +364,7 @@ npx skills add belalee-ai/bela-skills --skill bela-tiny-png
 | `bela-ip-pic` | 围绕作者的 Bela 角色与参考资产工作，不是通用的人物替换工具。 |
 | `bela-wechat-channel-video-download-and-analysis` | 首次下载推荐红狐（`wechat-video-downloader`，将分享链接提交给红狐，需要自己的 API Key），也可选乔木（`qiaomu-download`，优先通过本机微信获取）。确认后记住选择。只准备所选下载器。下载后用 FFmpeg 压缩，完整拆解另用 Whisper 和 Hypit。选飞书时再准备飞书 CLI。[安装与配置](skills/bela-wechat-channel-video-download-and-analysis/references/setup-and-updates.md) |
 | `bela-xhs-analysis` | 依赖可用的内容读取工具或 Python 路径；需要登录态时使用自己的账号配置。 |
+| `bela-article-collection` | 公众号和博客用 `baoyu-url-to-markdown`，X 用 `baoyu-danger-x-to-markdown`。首次采集自动按需运行官方 `npx skills add JimLiu/baoyu-skills --skill …`，按当前宿主安装到项目，可一次装齐两项。已安装的依赖核对路径与脚本后复用。Bun 和 Chrome/Chromium 单独准备；X 按上游提示确认并登录。飞书统一用 `lark-cli`，归档需有目标知识库写入权限。[安装命令与核验步骤](skills/bela-article-collection/SKILL.md) · [宝玉采集工具](https://github.com/JimLiu/baoyu-skills) |
 | `bela-tiny-png` | 需要 TinyPNG API key 与 Python 依赖；运行时会上传待处理图片，留意服务配额。 |
 | `bela-draw-your-font` | 需要 Node.js ≥ 18，首次运行可能需要通过 npm 安装 CLI，字体在本地生成。改编自 [Danilo Znamerovszkij 的 draw-your-font](https://github.com/danilo-znamerovszkij/draw-your-font)，保留 MIT 许可。 |
 | 漫画、封面、IP、视频帧艺术化等视觉任务 | 需要对应的图片生成或编辑能力；安装 Skill 本身不会提供生成服务。 |

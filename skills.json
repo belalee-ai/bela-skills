@@ -114,6 +114,13 @@
       "path": "skills/bela-xhs-analysis/SKILL.md"
     },
     {
+      "name": "bela-article-collection",
+      "category": "拆解与归档",
+      "title": "长文采集归档",
+      "summary": "按给定链接采集 X、微信公众号或博客长文，保留原图和原文链接，英文全文译为中文。确认推荐分类后归档到飞书知识库。",
+      "path": "skills/bela-article-collection/SKILL.md"
+    },
+    {
       "name": "bela-tactful-replies",
       "category": "阅读与沟通",
       "title": "高情商回复",
