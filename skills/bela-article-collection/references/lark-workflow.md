@@ -24,7 +24,7 @@ lark-cli docs +fetch --as user --doc "$archived_url" --doc-format xml --detail w
 1. 文档内按正文顺序嵌入本地 `<img path="@./imgs/name.png"/>`。采集器只保留远程图而未下载时，先经同一采集器补齐并核验。简单地粘贴图片 URL、把一批图追加到文末都会破坏图文对应。
 2. 读取创建响应的 `data.document.document_id`、URL 和 `warnings`。在实际分类节点的子项中，匹配该文档的 `obj_token` 取 `node_token`；用已核实的目标租户域名和 Wiki 节点生成读者链接。回读 XML 核对原链、末段、图片 token、数量、图注、相邻正文。超长文章按章节或范围读取到末段。
 3. 创建超时或返回了警告时，按父节点、来源链接和正文检查已有页，再决定是否需要创建或只修补原页。缺图时修复原位置、再次回读。保存的工作稿和已拿到的文档链接可供重试；如部分完成，就按事实返回已归档、待补图或待回读。重复运行不得增加同一篇文章或同一条首页推荐。
-4. XML 的 `<title>` 使用[文章版式](article-format.md)规定的整句 `MM-DD 作者｜标题`（跨年撞车时为 `YYYY-MM-DD 作者｜标题`）。创建后用 `wiki +node-get` 或父节点子项核对知识库节点 `title` 与 `<title>` 是不是同一字符串。不一致时按读者使用的 Wiki 链接原地改名，保留原来的 `node_token`，不要另建节点：
+4. XML 的 `<title>` 使用[文章版式](article-format.md)规定的整句 `MM-DD 标题｜作者`（跨年撞车时为 `YYYY-MM-DD 标题｜作者`）。创建后用 `wiki +node-get` 或父节点子项核对知识库节点 `title` 与 `<title>` 是不是同一字符串。不一致时按读者使用的 Wiki 链接原地改名，保留原来的 `node_token`，不要另建节点：
 
 ```sh
 lark-cli drive +update-title --as user --url "$archived_wiki_url" --title "$doc_title"
