@@ -99,9 +99,7 @@ npx skills add belalee-ai/bela-skills --skill bela-video-editing
 
 视频号剪辑（已归档）
 
-```bash
-npx skills add belalee-ai/bela-skills --skill bela-channels-recut
-```
+已归档，不作为默认安装。新视频号剪辑用上面的 `bela-video-editing`。
 
 B-roll 配画
 
