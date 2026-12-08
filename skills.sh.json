@@ -4,7 +4,7 @@
   "groupings": [
     {
       "title": "视频制作",
-      "description": "接续剪辑工程，规划口播与 B-roll 配画。",
+      "description": "剪口播、接已有工程、配 B-roll。新视频号成片用 bela-video-editing。",
       "skills": [
         "bela-video-editing",
         "bela-broll"
@@ -12,7 +12,7 @@
     },
     {
       "title": "选题与口播",
-      "description": "从内容方向和真实证据出发，整理选题、计划与口播。",
+      "description": "决定这周拍什么，写成能直接录的口播。",
       "skills": [
         "bela-spoken-script",
         "bela-topic-picker"
@@ -20,7 +20,7 @@
     },
     {
       "title": "动效与视觉",
-      "description": "制作封面、漫画、角色视觉、章节导航与文字动效。",
+      "description": "封面、漫画、章节条、文字动效和角色视觉。",
       "skills": [
         "bela-text-motion-library",
         "bela-jindutiao",
@@ -37,7 +37,7 @@
     },
     {
       "title": "拆解与归档",
-      "description": "分析参考内容，整理复刻思路与可追溯的归档。",
+      "description": "拆视频号或小红书，把长文收进飞书。",
       "skills": [
         "bela-wechat-channel-video-download-and-analysis",
         "bela-channels-remake",
@@ -47,7 +47,7 @@
     },
     {
       "title": "阅读与沟通",
-      "description": "整理阅读线索，按具体关系和场合组织表达。",
+      "description": "写一句能说出口的回复，或把厚书收成一页导览。",
       "skills": [
         "bela-tactful-replies",
         "bela-one-page-book"
@@ -55,14 +55,14 @@
     },
     {
       "title": "开发与发布",
-      "description": "整理项目展示，检查 Skill 的结构和重复能力。",
+      "description": "把项目写成别人看得懂、装得上的 GitHub 说明。",
       "skills": [
         "bela-github-publish"
       ]
     },
     {
       "title": "日常实用工具",
-      "description": "处理购物比价和本地图片压缩等日常任务。",
+      "description": "购物车怎么拆单，本地图片怎么压小。",
       "skills": [
         "bela-cart-savings-advisor",
         "bela-tiny-png"

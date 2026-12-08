@@ -12,6 +12,8 @@ description: >
 
 # Bela App Icon Picker
 
+要某个应用的官方图标时用：优先从本机应用或 App Store 取出，输出 1024px、透明背景、带 iOS 圆角的 PNG。
+
 Download official high-quality app icons and process them into clean transparent PNGs with iOS-style rounded corners.
 
 ## Overview

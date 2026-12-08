@@ -6,7 +6,7 @@
       "name": "bela-video-editing",
       "category": "视频制作",
       "title": "个人剪辑",
-      "summary": "从现有口播、录屏或剪辑工程接续，交付粗剪、字幕、动效或验收。",
+      "summary": "小红书与视频号剪辑的现行总入口。按手头素材选路线，交付可编辑工程、动效零件或验收。",
       "path": "skills/bela-video-editing/SKILL.md",
       "previousRepository": "https://github.com/belalee-ai/video-editing-workflow-bundle"
     },
@@ -15,13 +15,14 @@
       "category": "视频制作",
       "title": "视频号剪辑（已归档）",
       "summary": "已合并至 bela-video-editing；仅查旧 CRT 闭幕或历史模板。新片勿用。",
-      "path": "skills/bela-channels-recut/SKILL.md"
+      "path": "skills/bela-channels-recut/SKILL.md",
+      "status": "archived"
     },
     {
       "name": "bela-spoken-script",
       "category": "选题与口播",
       "title": "口播稿",
-      "summary": "把选题或参考稿改成可以直接录的口播。",
+      "summary": "把选题或已有稿改成能直接录的口播。只交稿，不自动开剪。",
       "path": "skills/bela-spoken-script/SKILL.md",
       "previousRepository": "https://github.com/belalee-ai/video-editing-workflow-bundle"
     },
@@ -29,7 +30,7 @@
       "name": "bela-text-motion-library",
       "category": "动效与视觉",
       "title": "文字动效库",
-      "summary": "挑选并复用标题、关键词和片头动效，附实现代码。",
+      "summary": "从 001–030 里选一条文字动效，生成可编辑叠层载荷。载荷还不等于已经放进工程。",
       "path": "skills/bela-text-motion-library/SKILL.md",
       "previousRepository": "https://github.com/belalee-ai/video-editing-workflow-bundle"
     },
@@ -37,7 +38,7 @@
       "name": "bela-jindutiao",
       "category": "动效与视觉",
       "title": "章节进度条",
-      "summary": "为口播或教程设计章节导航，附可运行的进度逻辑和预览。",
+      "summary": "为口播或录屏做章节进度条，并决定要不要人物叠层；时间按真实口播对齐。",
       "path": "skills/bela-jindutiao/SKILL.md",
       "previousRepository": "https://github.com/belalee-ai/video-editing-workflow-bundle"
     },
@@ -96,28 +97,28 @@
       "name": "bela-wechat-channel-video-download-and-analysis",
       "category": "拆解与归档",
       "title": "视频号下载与拆解",
-      "summary": "用红狐或乔木下载视频号成片，提取带时间码的口播稿和配图拆解报告，可保存到本地或飞书。",
+      "summary": "下载视频号成片，校对口播并做带图拆解，存到本地或飞书。",
       "path": "skills/bela-wechat-channel-video-download-and-analysis/SKILL.md"
     },
     {
       "name": "bela-channels-remake",
       "category": "拆解与归档",
       "title": "视频号口播复刻",
-      "summary": "沿用参考视频的结构和节奏，重写口播和镜头表（作者工作流）。",
+      "summary": "沿用参考视频号的结构与节奏，重写可录口播和逐句镜头表（作者工作流）。成片交给 bela-video-editing。",
       "path": "skills/bela-channels-remake/SKILL.md"
     },
     {
       "name": "bela-xhs-analysis",
       "category": "拆解与归档",
       "title": "小红书笔记拆解",
-      "summary": "读取并分析单篇小红书笔记，提炼内容结构。",
+      "summary": "拆解小红书单篇、多篇或博主主页，按抓到的真实内容整理结构和可复用点。",
       "path": "skills/bela-xhs-analysis/SKILL.md"
     },
     {
       "name": "bela-article-collection",
       "category": "拆解与归档",
       "title": "长文采集归档",
-      "summary": "按给定链接采集 X、微信公众号或博客长文，保留原图和原文链接，英文全文译为中文。确认推荐分类后归档到飞书知识库。",
+      "summary": "采集 X、公众号或博客长文，保留原图和原文链接，英文译成中文，确认分类后写入飞书知识库。",
       "path": "skills/bela-article-collection/SKILL.md"
     },
     {
@@ -131,7 +132,7 @@
       "name": "bela-hand-comic",
       "category": "动效与视觉",
       "title": "手绘漫画",
-      "summary": "把概念、故事和关系画成好懂的手绘漫画。",
+      "summary": "把概念、故事或流程画成好懂的手绘漫画、知识卡和图示。",
       "path": "skills/bela-hand-comic/SKILL.md",
       "previousRepository": "https://github.com/belalee-ai/bela-hand-comic"
     },
@@ -163,7 +164,7 @@
       "name": "bela-app-icon-picker",
       "category": "动效与视觉",
       "title": "App 图标提取",
-      "summary": "提取并整理应用图标，输出可用的透明 PNG。",
+      "summary": "从本机应用或 App Store 取出官方图标，输出 1024px、透明背景、iOS 圆角 PNG。",
       "path": "skills/bela-app-icon-picker/SKILL.md"
     },
     {
