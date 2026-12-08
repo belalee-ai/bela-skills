@@ -1,6 +1,6 @@
 ---
 name: bela-channels-remake
-description: "贝拉视频号复刻策划（录制前）：拿本地或飞书里已拆解的参考视频号，按它的话术逻辑和节奏写 Lidali 自己的口播稿，并出一张逐句镜头表（哪句复用对方哪段素材、哪句要找新素材、哪里做数字对比或冲击花字）。用户选择复刻、说复刻这条视频号、写复刻稿、出镜头表时使用。录完口播后的剪辑交给 bela-channels-recut。收录于 bela-skills。"
+description: "贝拉视频号复刻策划（录制前）：拿本地或飞书里已拆解的参考视频号，按它的话术逻辑和节奏写 Lidali 自己的口播稿，并出一张逐句镜头表（哪句复用对方哪段素材、哪句要找新素材、哪里做数字对比或冲击花字）。用户选择复刻、说复刻这条视频号、写复刻稿、出镜头表时使用。录完口播后的剪辑交给 bela-video-editing 及其视频号分支 channels.md。收录于 bela-skills。"
 metadata:
   version: "0.1.0"
   created: "2026-11-03"
@@ -18,7 +18,7 @@ metadata:
 | ① 拆解 | 下载参考视频、Hypit 分析、保存到本地或飞书 | `bela-wechat-channel-video-download-and-analysis` |
 | ② **复刻策划** | 口播稿 + 镜头表 + 素材准备 | **本 Skill** |
 | ③ 录口播 | Lidali 自己录 | — |
-| ④ 剪辑成片 | 粗剪、铺素材、字幕、花字、音效、出片 | `bela-channels-recut` |
+| ④ 剪辑成片 | 粗剪、铺素材、字幕、花字、音效、出片 | `bela-video-editing`（[视频号分支](../bela-video-editing/references/channels.md)） |
 
 ①结束时用户说要复刻，就从这里接。
 
