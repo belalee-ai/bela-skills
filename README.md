@@ -85,7 +85,7 @@ npx skills add belalee-ai/bela-skills --list
 | Skill | 用途 |
 | --- | --- |
 | [个人剪辑 · `bela-video-editing`](skills/bela-video-editing/SKILL.md) | 从现有口播、录屏或剪辑工程接续，交付粗剪、字幕、动效或验收。 |
-| [视频号口播剪辑 · `bela-channels-recut`](skills/bela-channels-recut/SKILL.md) | 把录好的竖屏口播剪成带实拍素材、双语字幕和动效的视频。 |
+| [视频号剪辑（已归档） · `bela-channels-recut`](skills/bela-channels-recut/SKILL.md) | 已合并至 bela-video-editing；仅查旧 CRT 闭幕或历史模板。新片勿用。 |
 | [B-roll 配画 · `bela-broll`](skills/bela-broll/SKILL.md) | 按口播节点设计补充画面，含五种风格参考、人物连续性和分阶段验收。 |
 
 <details>
@@ -97,7 +97,7 @@ npx skills add belalee-ai/bela-skills --list
 npx skills add belalee-ai/bela-skills --skill bela-video-editing
 ```
 
-视频号口播剪辑
+视频号剪辑（已归档）
 
 ```bash
 npx skills add belalee-ai/bela-skills --skill bela-channels-recut
@@ -357,8 +357,8 @@ npx skills add belalee-ai/bela-skills --skill bela-tiny-png
 | --- | --- |
 | `bela-video-editing` | 根据任务使用 ChatCut 等工具；需要章节进度条时，另装 `bela-jindutiao`。其他配套项见其工具清单。 |
 | `bela-spoken-script` | 可单独写稿；继续制作视频时再配合 `bela-video-editing`。 |
-| `bela-channels-remake` | 沿用作者的策划方式；录制后接剪辑时可一并安装 `bela-channels-recut`。 |
-| `bela-channels-recut` | 需自备原片和素材。Hypit 优先，或使用随包 Remotion 模板；分别配置依赖。 |
+| `bela-channels-remake` | 沿用作者的策划方式；录完后的剪辑走 `bela-video-editing`，不要把已归档的 `bela-channels-recut` 当默认成片入口。 |
+| `bela-channels-recut` | 已归档。新视频号剪辑用 `bela-video-editing`。仅在明确要求复用旧版 CRT 闭幕或排查历史模板时查阅。 |
 | `bela-progress-companion` | 先配合 `bela-jindutiao` 判断是否需要角色。随包提供角色素材、分层模板和动作参考。 |
 | `bela-wechat-cover` | 标题与版式可先准备；生成成品需图片生成工具和当次真人照片。DBS 标题库可选。 |
 | `bela-ip-pic` | 围绕作者的 Bela 角色与参考资产工作，不是通用的人物替换工具。 |

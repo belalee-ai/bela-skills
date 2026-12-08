@@ -41,6 +41,7 @@
 | Skill / 位置 | 已有能力 | 最合适节点与边界 |
 |---|---|---|
 | `bela-video-editing`（原名 lidali-ai-content-editing）· [本项目入口](../SKILL.md) | AI 账号剪辑策划、粗剪规则、字幕与声音、按节点调度 | 总入口；不承担所有工具实现细节 |
+| `bela-channels-recut` · **已归档** · [归档入口](../../bela-channels-recut/SKILL.md) | 旧固定模板壳、CRT 电视关机闭幕与历史排错资料 | **已归档**。新视频号剪辑必须用 `bela-video-editing` + [视频号分支](channels.md)；仅当用户明确要求复用旧版 1124 CRT 闭幕或排查历史模板时才打开 |
 | `bela-motion-director` · C/ | 动效选型、推荐工具、一个可检查 demo | 分镜/效果选择；效果已锁定就直接进入实现 |
 | `apple-design` · A/ | 手势跟随、可中断交互、弹簧、速度承接、空间一致性、层级与减弱动态 | 界面设计和局部动效复核；没有视频剪辑/导出能力，不是全视频风格默认 |
 | `video-shotcraft` · C/ | 镜头配方卡、准确 demo 源码、真实截图、2.5D 运镜、声音与卡点、Remotion 产品片 | 单镜头借卡；完整产品片遵循模板/自主/共同创作模式。选卡须读卡全文、画廊索引与准确 demo，不能凭名字重写 |
