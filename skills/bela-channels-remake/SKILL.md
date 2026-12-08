@@ -38,9 +38,9 @@ metadata:
    - 先复用参考视频里的**视频**素材（记参考原片秒数）；AI 静帧、照片、糊画面不算。
    - 提到的真人要有本人真实视频（演讲、采访、纪录片），写清去哪找。
    - 参考没有的，写搜索方向（YouTube 关键词 / Mixkit 主题）或「自制动效」。
-   - 数据对比、「最 / 第一 / 首家 / 快 N 倍」标为**冲突点**，写清用哪种花字或对比动效（选型见 `bela-channels-recut` 的 `references/visual-system.md`，**历史参考 only**；现行规则在 `bela-video-editing/references/`）。
+   - 数据对比、「最 / 第一 / 首家 / 快 N 倍」标为**冲突点**，写清用哪种花字或对比动效。现行选型见 [`bela-video-editing/references/`](../bela-video-editing/references/)（视频号分支 [channels.md](../bela-video-editing/references/channels.md)）。旧版花字表仍可在已归档目录 `bela-channels-recut/references/visual-system.md` 查阅，不作为现行入口。
    - 每 2–3 秒一个画面变化点，前后不重复。
-5. **预下载素材**（用户同意后）：按 `bela-channels-recut` 的 `references/material-sourcing.md`（**历史参考 only**；现行规则在 `bela-video-editing/references/`）下载、统一格式，放进 `{工程目录}/素材/`，来源记 `素材/来源.md`。
+5. **预下载素材**（用户同意后）：按 [`bela-video-editing/references/`](../bela-video-editing/references/) 的现行选材规则准备并统一格式，放进 `{工程目录}/素材/`，来源记 `素材/来源.md`。选镜与缺口见 [channels-montage-review.md](../bela-video-editing/references/channels-montage-review.md)。已归档的 `bela-channels-recut/references/material-sourcing.md` 只保留历史下载细节，不作为现行入口。
 6. **交付并停下**：把口播稿、镜头表、待核实项给用户；用户录完再进 ④。不替用户录音，不用 AI 配音冒充本人。
 
 ## 交付位置
@@ -51,4 +51,4 @@ metadata:
 
 ## 自我进化
 
-用户对稿子、镜头表的纠正记进 [复盘日志](references/review-log.md)。每日复盘任务会和 `bela-channels-recut` 一起看。
+用户对稿子、镜头表的纠正记进 [复盘日志](references/review-log.md)。剪辑侧每日复盘读 `bela-video-editing` 的 [daily-review.md](../bela-video-editing/references/daily-review.md)。

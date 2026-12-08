@@ -46,10 +46,10 @@ npx skills add belalee-ai/bela-skills --skill bela-spoken-script
 
 ## 视频号剪辑与角色素材
 
-三个原本只在作者本机安装的 Skill 已加入合集，可按需安装：
+三个原本只在作者本机安装的 Skill 已加入合集。`bela-channels-recut` 已归档，不再列入默认安装；新视频号剪辑用 [`bela-video-editing`](skills/bela-video-editing/SKILL.md)。角色素材仍可按需安装：
 
 ```bash
-npx skills add belalee-ai/bela-skills --skill bela-channels-recut --skill bela-progress-companion --skill bela-wechat-cover
+npx skills add belalee-ai/bela-skills --skill bela-progress-companion --skill bela-wechat-cover
 ```
 
 ## 历史版本

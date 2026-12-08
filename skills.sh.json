@@ -7,7 +7,6 @@
       "description": "接续剪辑工程，规划口播与 B-roll 配画。",
       "skills": [
         "bela-video-editing",
-        "bela-channels-recut",
         "bela-broll"
       ]
     },
@@ -67,6 +66,13 @@
       "skills": [
         "bela-cart-savings-advisor",
         "bela-tiny-png"
+      ]
+    },
+    {
+      "title": "已归档（勿默认安装）",
+      "description": "bela-channels-recut 已归档，不作为默认安装。新视频号剪辑用 bela-video-editing。",
+      "skills": [
+        "bela-channels-recut"
       ]
     }
   ]

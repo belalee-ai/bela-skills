@@ -19,6 +19,6 @@
 
 以下是本轮确认保留并显式记录的现状，不视为已经修复：
 
-- `bela-channels-remake` 仍含 Lidali 本人专用表述，且引用合集尚未收录的 `bela-channels-recut`。后续通用化或替换依赖需另行确定范围。
+- `bela-channels-remake` 仍含 Lidali 本人专用表述。`bela-channels-recut` 已归档；现行视频号路径是 `bela-video-editing`。后续通用化需另行确定范围。
 - `bela-ip-pic` 围绕作者的 Bela 角色与参考资源工作，不能把作者身份默认套用于其他用户。
 - 各 Skill 所需的 ChatCut、Hypit、飞书、图片生成等外部能力并不由合集安装一并提供；安装验证与功能验证分别报告。
