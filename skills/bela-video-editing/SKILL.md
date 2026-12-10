@@ -19,7 +19,7 @@ description: "统筹 Lidali 本人小红书/视频号的极简高质感剪辑工
 
 > **风格从哪来（参考驱动，告别 AI 网页味）**：
 > - **首选用户参考库 / 当次对标视频**：视频号优先读取 `重要参考剪辑/` 与 `_studio/style-packs.md`（含用户新增参考片），直接吸收其切镜节奏、构图留白与字感，不凭空搓 CSS 弹窗卡、发光装饰条或全场抖屏。
-> - **平台专项规范**：视频号读 [视频号分支](references/channels.md)；小红书读 [现行样式卡](references/xhs-style-card.md)、[小红书分支](references/xhs-editing-review.md)、[个人字幕规范](references/xhs-subtitles.md) 与 [动效与声音精修](references/xhs-motion-audio.md)；双平台底线见 [共用剪辑规则](references/editing-rules.md)；子工具速查见 [工具调用地图](references/skill-routing.md)。
+> - **平台专项规范**：视频号读 [视频号分支](references/channels.md)（按需查阅 [新闻解释](references/news-explainer-review.md)、[局部返工](references/channels-montage-review.md)、[动作配乐](references/channels-action-audio.md)）；小红书读 [现行样式卡](references/xhs-style-card.md)、[小红书分支](references/xhs-editing-review.md)、[个人字幕规范](references/xhs-subtitles.md) 与 [动效与声音精修](references/xhs-motion-audio.md)；双平台底线见 [共用剪辑规则](references/editing-rules.md)；子工具与列举备选见 [工具调用地图](references/skill-routing.md)、[去AI堆叠列举](references/visual-enumeration-catalog.md)、[OneTake路线](references/onetake-workflow.md) 与 [复盘防膨胀](references/daily-review.md)。
 
 ## 2. 五条通用硬边界
 
@@ -28,7 +28,7 @@ description: "统筹 Lidali 本人小红书/视频号的极简高质感剪辑工
 3. **两步确认门禁**：
    - **门禁 A**：先交试听 `.m4a` + 1 页《导演简报》（风格包 + 主干切法 + 仅 3–5 个高光镜头设计），确认后再动手。
    - **门禁 B**：先只渲染那 3–5 个高光镜头的静帧或短样片，确认审美后再合流全片。
-4. **交付前看图自审（Self-QA）**：任何静帧/样片发给用户前，Agent 先逐镜看图排查：① 文字溢出/相撞；② 字幕/头像挡脸或挡核心字；③ 字糊/繁中细体/Emoji 豆腐块；④ B-roll 黑边与串镜尾帧（`scdet + blackdetect`）。修完再呈交。
+4. **交付前看图自审（Self-QA）**：任何静帧/样片发给用户前，Agent 先逐镜看图排查：① 文字溢出/相撞；② 字幕/头像挡脸或挡核心字；③ 字糊/繁中细体/Emoji 豆腐块；④ B-roll 黑边与串镜尾帧（`scdet + blackdetect`）；⑤ **源片真高清不糊且无多余边框挤占展示区**（禁拿拆解缩略图充数）；⑥ **画面动作与口播语义真对齐**（禁切半秒背影或字面错配静物）。修完再呈交。
 5. **画质与声音底线**：真人原片走原生视频流，禁拆图序列与低码率反复二压；暖光/深发人像不硬抠叠亮底（改零抠像构图或圆头像）；禁复用竞品原声；真实物理拟音先单条 `loudnorm` 再混音，成片响度 `-16 ~ -14 LUFS`。
 
 ## 3. 快速接续表
