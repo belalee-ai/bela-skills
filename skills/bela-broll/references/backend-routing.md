@@ -9,7 +9,7 @@
 | Good B-roll 方法 | `good-broll` | 文稿视觉化、风格词汇、场景和提示词 | 精确动画与最终视频验收 | 不强制固定人物；由本 Skill 覆盖身份与画幅规则 |
 | gbro Collage B-roll | `gbro-collage-broll` | 约 5 秒抽象隐喻、纸拼贴逐件组装、生成式视频 | 精确图层、真实 UI、需要完全可编辑的时间线 | Gate 1 隐喻 → Gate 2 静帧 → Gate 3 视频；不得跳门 |
 | gbro Collage Info | `gbro-collage-info` | P0 无人物的数字、流程、清单、对比和收敛信息动画 | 情绪独白、角色戏、假 UI | Gate 1 选段 → Gate 2 样帧 → Gate 3 HyperFrames/GSAP |
-| imagegen | `imagegen` | P1/P2 人物静帧、身份校准、风格样张、概念完成态 | 精确多镜头时间线 | 沿用已确认的图片画幅，缺项再确认。标明输入图用途，输出保存进项目 |
+| imagegen | `imagegen` | P1/P2 人物静帧、身份校准、风格样张、概念完成态 | 精确多镜头时间线 | 沿用已确认的图片画幅，缺项再确认。标明输入图用途，输出保存进项目；若走 ChatCut 生图须先 `read_billing` 查可用积分，零积分时直接切宿主内置 `image-generator` |
 | ChatCut 原生 MG / HyperFrames / Remotion / GSAP | 当前可用的对应 Skill | 精确时间轴、分层重排、字幕节点、可控遮挡和本地渲染 | 只需一张图或简单提示词 | 静态完成态先确认；动画结束帧与定版一致 |
 
 ## 选择规则
