@@ -71,7 +71,7 @@ npx skills add belalee-ai/bela-skills
 | 把选题或旧稿改成能录的口播 | [`bela-spoken-script`](skills/bela-spoken-script/SKILL.md) |
 | 排这周的小红书选题 | [`bela-topic-picker`](skills/bela-topic-picker/SKILL.md) |
 | 下载一条视频号，并做出带图拆解 | [`bela-wechat-channel-video-download-and-analysis`](skills/bela-wechat-channel-video-download-and-analysis/SKILL.md) |
-| 沿用参考视频号的结构，重写口播和镜头表（作者工作流） | [`bela-channels-remake`](skills/bela-channels-remake/SKILL.md) |
+| 参考视频号的节奏和配色，写口播稿和 A/B 轨视觉编排表（作者工作流） | [`bela-channels-remake`](skills/bela-channels-remake/SKILL.md) |
 | 拆小红书单篇、多篇或博主主页 | [`bela-xhs-analysis`](skills/bela-xhs-analysis/SKILL.md) |
 | 把 X、公众号或博客长文收进飞书 | [`bela-article-collection`](skills/bela-article-collection/SKILL.md) |
 | 做章节进度条，并决定要不要人物叠层 | [`bela-jindutiao`](skills/bela-jindutiao/SKILL.md) |
@@ -140,7 +140,7 @@ npx skills add belalee-ai/bela-skills
 
 | Skill | 你会拿到 |
 | --- | --- |
-| [个人剪辑 · `bela-video-editing`](skills/bela-video-editing/SKILL.md) | 小红书与视频号剪辑的现行总入口。按手头素材选路线，交付可编辑工程、动效零件或验收。 |
+| [个人剪辑 2.0 · `bela-video-editing`](skills/bela-video-editing/SKILL.md) | 小红书与视频号剪辑的现行总入口。按需要交付口播成片、动效片段或可编辑时间轴，交付前检查画面。 |
 | [B-roll 配画 · `bela-broll`](skills/bela-broll/SKILL.md) | 按口播节点设计补充画面，含风格参考、人物连续性和分阶段验收。 |
 
 ### 已归档
@@ -163,7 +163,7 @@ npx skills add belalee-ai/bela-skills
 | [文字动效库 · `bela-text-motion-library`](skills/bela-text-motion-library/SKILL.md) | 从 001–030 里选一条文字动效，生成可编辑叠层载荷。载荷还不等于已经放进工程。 |
 | [章节进度条 · `bela-jindutiao`](skills/bela-jindutiao/SKILL.md) | 为口播或录屏做章节进度条，并决定要不要人物叠层；时间按真实口播对齐。 |
 | [进度条搭子 · `bela-progress-companion`](skills/bela-progress-companion/SKILL.md) | 已经确认进度条要用贝拉这个角色时，做角色动作和可编辑叠层。 |
-| [动效导演 · `bela-motion-director`](skills/bela-motion-director/SKILL.md) | 先选定动效机制，再做一段能看的样片。 |
+| [Vibe Motion 动效导演 · `bela-motion-director`](skills/bela-motion-director/SKILL.md) | 根据参考视频选动效方案，制作样片并检查关键帧。 |
 | [贝拉小人物 IP · `bela-ip-pic`](skills/bela-ip-pic/SKILL.md) | 围绕作者的贝拉小人物和随包参考，做保持身份的手绘视觉。作者 IP 专用。 |
 | [小红书封面 · `bela-ai-xhs-cover-director`](skills/bela-ai-xhs-cover-director/SKILL.md) | 按内容类型和证据设计封面，保住小图上的阅读焦点。 |
 | [视频号封面 · `bela-wechat-cover`](skills/bela-wechat-cover/SKILL.md) | 先出标题方案，确认后生成并检查 3:4 真人封面。 |
@@ -177,7 +177,7 @@ npx skills add belalee-ai/bela-skills
 | Skill | 你会拿到 |
 | --- | --- |
 | [视频号下载与拆解 · `bela-wechat-channel-video-download-and-analysis`](skills/bela-wechat-channel-video-download-and-analysis/SKILL.md) | 下载视频号成片，校对口播并做带图拆解，存到本地或飞书。 |
-| [视频号口播复刻 · `bela-channels-remake`](skills/bela-channels-remake/SKILL.md) | 沿用参考视频号的结构与节奏，重写可录口播和逐句镜头表（作者工作流）。成片交给 `bela-video-editing`。 |
+| [视频号对标复刻 2.0 · `bela-channels-remake`](skills/bela-channels-remake/SKILL.md) | 拆解参考视频的节奏和三色配色，写出可直接录制的口播稿和 A/B 轨视觉编排表（作者工作流）。录完交给 `bela-video-editing`。 |
 | [小红书笔记拆解 · `bela-xhs-analysis`](skills/bela-xhs-analysis/SKILL.md) | 拆解单篇、多篇或博主主页，按抓到的真实内容整理结构和可复用点。 |
 | [长文采集归档 · `bela-article-collection`](skills/bela-article-collection/SKILL.md) | 采集 X、公众号或博客长文，保留原图和原文链接，英文译成中文，确认分类后写入飞书知识库。 |
 
