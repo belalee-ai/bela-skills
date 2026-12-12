@@ -60,7 +60,7 @@ description: 调用 TinyPNG 官方 API 对【已存在于本地文件夹的位�
 - "Twitter 推文 / 头图" → `--preset twitter-post` / `twitter-header`
 - "抖音" → `--preset douyin`
 - "全平台一键" → `--multi-size all-social`
-- 其它 bundle 见 [Step 5 速查表](#step-5-命令速查表) 或 `--list-presets`
+- 其它 bundle 见 [Step 5 速查表](#step-5命令速查表) 或 `--list-presets`
 
 ### 📷 摄影后期场景
 - "iPhone 照片" "HEIC" → 自动检测，无需特殊参数（需 pillow-heif）

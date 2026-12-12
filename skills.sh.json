@@ -4,31 +4,18 @@
   "groupings": [
     {
       "title": "视频制作",
-      "description": "剪口播、接已有工程、配 B-roll。新视频号成片用 bela-video-editing。",
+      "description": "剪小红书或视频号口播、接手已有工程、按口播节点配 B-roll。",
       "skills": [
         "bela-video-editing",
         "bela-broll"
       ]
     },
     {
-      "title": "选题与口播",
-      "description": "决定这周拍什么，写成能直接录的口播。",
-      "skills": [
-        "bela-spoken-script",
-        "bela-topic-picker"
-      ]
-    },
-    {
       "title": "动效与视觉",
-      "description": "封面、漫画、章节条、文字动效和角色视觉。",
+      "description": "做章节进度条、角色插画和手绘漫画，把视频帧变成艺术图，提取 App 图标或制作手写字体。",
       "skills": [
-        "bela-text-motion-library",
         "bela-jindutiao",
-        "bela-progress-companion",
-        "bela-motion-director",
         "bela-ip-pic",
-        "bela-ai-xhs-cover-director",
-        "bela-wechat-cover",
         "bela-hand-comic",
         "bela-videoframe-art",
         "bela-app-icon-picker",
@@ -37,42 +24,16 @@
     },
     {
       "title": "拆解与归档",
-      "description": "拆视频号或小红书，把长文收进飞书。",
+      "description": "下载视频号作品，整理口播稿和带图拆解报告，保存到本地或飞书。",
       "skills": [
-        "bela-wechat-channel-video-download-and-analysis",
-        "bela-channels-remake",
-        "bela-xhs-analysis",
-        "bela-article-collection"
-      ]
-    },
-    {
-      "title": "阅读与沟通",
-      "description": "写一句能说出口的回复，或把厚书收成一页导览。",
-      "skills": [
-        "bela-tactful-replies",
-        "bela-one-page-book"
-      ]
-    },
-    {
-      "title": "开发与发布",
-      "description": "把项目写成别人看得懂、装得上的 GitHub 说明。",
-      "skills": [
-        "bela-github-publish"
+        "bela-wechat-channel-video-download-and-analysis"
       ]
     },
     {
       "title": "日常实用工具",
-      "description": "购物车怎么拆单，本地图片怎么压小。",
+      "description": "批量压缩图片、调整尺寸和转换格式。",
       "skills": [
-        "bela-cart-savings-advisor",
         "bela-tiny-png"
-      ]
-    },
-    {
-      "title": "已归档（勿默认安装）",
-      "description": "bela-channels-recut 已归档，不作为默认安装。新视频号剪辑用 bela-video-editing。",
-      "skills": [
-        "bela-channels-recut"
       ]
     }
   ]

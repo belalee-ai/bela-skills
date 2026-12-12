@@ -11,50 +11,12 @@
       "previousRepository": "https://github.com/belalee-ai/video-editing-workflow-bundle"
     },
     {
-      "name": "bela-channels-recut",
-      "category": "视频制作",
-      "title": "视频号剪辑（已归档）",
-      "summary": "已合并至 bela-video-editing；仅查旧 CRT 闭幕或历史模板。新片勿用。",
-      "path": "skills/bela-channels-recut/SKILL.md",
-      "status": "archived"
-    },
-    {
-      "name": "bela-spoken-script",
-      "category": "选题与口播",
-      "title": "口播稿",
-      "summary": "把选题或已有稿改成能直接录的口播。只交稿，不自动开剪。",
-      "path": "skills/bela-spoken-script/SKILL.md",
-      "previousRepository": "https://github.com/belalee-ai/video-editing-workflow-bundle"
-    },
-    {
-      "name": "bela-text-motion-library",
-      "category": "动效与视觉",
-      "title": "文字动效库",
-      "summary": "从 001–030 里选一条文字动效，生成可编辑叠层载荷。载荷还不等于已经放进工程。",
-      "path": "skills/bela-text-motion-library/SKILL.md",
-      "previousRepository": "https://github.com/belalee-ai/video-editing-workflow-bundle"
-    },
-    {
       "name": "bela-jindutiao",
       "category": "动效与视觉",
       "title": "章节进度条",
       "summary": "为口播或录屏做章节进度条，并决定要不要人物叠层；时间按真实口播对齐。",
       "path": "skills/bela-jindutiao/SKILL.md",
       "previousRepository": "https://github.com/belalee-ai/video-editing-workflow-bundle"
-    },
-    {
-      "name": "bela-progress-companion",
-      "category": "动效与视觉",
-      "title": "进度条搭子",
-      "summary": "为已确认需要贝拉角色的进度条制作角色动作与可编辑叠加素材。",
-      "path": "skills/bela-progress-companion/SKILL.md"
-    },
-    {
-      "name": "bela-motion-director",
-      "category": "动效与视觉",
-      "title": "Vibe Motion 动效导演",
-      "summary": "以参考视频或开源骨架定质感，优先 2D Canvas 防爆内存，实现经关键帧自审的动效样片。",
-      "path": "skills/bela-motion-director/SKILL.md"
     },
     {
       "name": "bela-ip-pic",
@@ -72,61 +34,11 @@
       "previousRepository": "https://github.com/belalee-ai/video-editing-workflow-bundle"
     },
     {
-      "name": "bela-ai-xhs-cover-director",
-      "category": "动效与视觉",
-      "title": "小红书封面",
-      "summary": "根据内容类型和证据设计封面，保留小尺寸阅读焦点。",
-      "path": "skills/bela-ai-xhs-cover-director/SKILL.md",
-      "previousRepository": "https://github.com/belalee-ai/video-editing-workflow-bundle"
-    },
-    {
-      "name": "bela-wechat-cover",
-      "category": "动效与视觉",
-      "title": "视频号封面",
-      "summary": "为视频号拟标题，确认后生成并检查 3:4 真人封面。",
-      "path": "skills/bela-wechat-cover/SKILL.md"
-    },
-    {
-      "name": "bela-topic-picker",
-      "category": "选题与口播",
-      "title": "小红书选题",
-      "summary": "根据账号方向和真实使用证据排序可拍选题。",
-      "path": "skills/bela-topic-picker/SKILL.md"
-    },
-    {
       "name": "bela-wechat-channel-video-download-and-analysis",
       "category": "拆解与归档",
       "title": "视频号下载与拆解",
       "summary": "下载视频号成片，校对口播并做带图拆解，存到本地或飞书。",
       "path": "skills/bela-wechat-channel-video-download-and-analysis/SKILL.md"
-    },
-    {
-      "name": "bela-channels-remake",
-      "category": "拆解与归档",
-      "title": "视频号对标复刻 2.0",
-      "summary": "从参考视频一步拆出叙事节奏与 3 色视觉规则，生成可直接录制的口播稿与 A/B 轨视觉编排表（作者工作流）。录完交给 bela-video-editing。",
-      "path": "skills/bela-channels-remake/SKILL.md"
-    },
-    {
-      "name": "bela-xhs-analysis",
-      "category": "拆解与归档",
-      "title": "小红书笔记拆解",
-      "summary": "拆解小红书单篇、多篇或博主主页，按抓到的真实内容整理结构和可复用点。",
-      "path": "skills/bela-xhs-analysis/SKILL.md"
-    },
-    {
-      "name": "bela-article-collection",
-      "category": "拆解与归档",
-      "title": "长文采集归档",
-      "summary": "采集 X、公众号或博客长文，保留原图和原文链接，英文译成中文，确认分类后写入飞书知识库。",
-      "path": "skills/bela-article-collection/SKILL.md"
-    },
-    {
-      "name": "bela-tactful-replies",
-      "category": "阅读与沟通",
-      "title": "高情商回复",
-      "summary": "按关系、目的和场合提供可直接说出口的回复。",
-      "path": "skills/bela-tactful-replies/SKILL.md"
     },
     {
       "name": "bela-hand-comic",
@@ -145,22 +57,6 @@
       "previousRepository": "https://github.com/belalee-ai/bela-videoframe-art"
     },
     {
-      "name": "bela-one-page-book",
-      "category": "阅读与沟通",
-      "title": "一页读书",
-      "summary": "根据原书生成梗概、脑图和可回溯到出处的阅读路线。",
-      "path": "skills/bela-one-page-book/SKILL.md",
-      "previousRepository": "https://github.com/belalee-ai/bela-One-page-book"
-    },
-    {
-      "name": "bela-github-publish",
-      "category": "开发与发布",
-      "title": "GitHub 发布",
-      "summary": "为 Skill、应用或工具准备 README、真实截图和安装说明。",
-      "path": "skills/bela-github-publish/SKILL.md",
-      "previousRepository": "https://github.com/belalee-ai/bela-tools"
-    },
-    {
       "name": "bela-app-icon-picker",
       "category": "动效与视觉",
       "title": "App 图标提取",
@@ -173,14 +69,6 @@
       "title": "手写字转字体",
       "summary": "从手写字照片生成可安装的 TTF 字体，也可导出 WOFF、WOFF2 和 CSS。",
       "path": "skills/bela-draw-your-font/SKILL.md"
-    },
-    {
-      "name": "bela-cart-savings-advisor",
-      "category": "日常实用工具",
-      "title": "购物车比价",
-      "summary": "从购物车截图整理优惠、拆单与预计到手价。",
-      "path": "skills/bela-cart-savings-advisor/SKILL.md",
-      "previousRepository": "https://github.com/belalee-ai/bela-tools"
     },
     {
       "name": "bela-tiny-png",

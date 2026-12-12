@@ -1,4 +1,4 @@
 interface:
   display_name: "Lidali AI 账号剪辑"
   short_description: "按平台剪辑；按需选文字动效、OneTake Pro、信息插片与贝拉进度条"
-  default_prompt: "使用 $bela-video-editing，确认平台、已有工程、唯一音频与交付阶段；复用个人字幕和手调值，按镜头需要选择文字动效库、OneTake Pro、Remotion或HyperFrames，把素材接回原母版并核对进度条与声音。"
+  default_prompt: "使用 $bela-video-editing，确认平台、已有工程、唯一音频与交付阶段；复用个人字幕和手调值，按镜头需要选择原工程文字组件、OneTake Pro、Remotion或HyperFrames，把素材接回原母版并核对进度条与声音。"
