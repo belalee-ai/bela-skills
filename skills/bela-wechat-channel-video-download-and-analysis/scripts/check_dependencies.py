@@ -223,9 +223,10 @@ def check_transcription(config, settings, timeout, record):
 
 
 def check(config_path=None, timeout=30, download_only=False, download_provider=None,
-          workspace=None, skill_roots=()):
+          workspace=None, skill_roots=(), analysis_mode="multimodal"):
     checks = []
     missing = []
+    need_hypit = (not download_only) and (analysis_mode == "hypit")
 
     def record(name, passed, reason=None, **details):
         checks.append({"dependency": name, "passed": passed, **details})
@@ -270,7 +271,7 @@ def check(config_path=None, timeout=30, download_only=False, download_provider=N
     workspace_dirs = project_directories(workspace)
     roots.extend(standard_skill_roots(workspace_dirs))
     roots = list(dict.fromkeys(path.resolve() for path in roots))
-    required_skills = [provider] if download_only else [provider, "hypit"]
+    required_skills = [provider, "hypit"] if need_hypit else [provider]
     for name in required_skills:
         references = CORE_FILES[name]
         found = None
@@ -296,7 +297,7 @@ def check(config_path=None, timeout=30, download_only=False, download_provider=N
     minimum = (3, 10) if provider == "qiaomu-download" else (3, 8)
     record("tool:python3", sys.version_info >= minimum,
            f"{provider} 需要 Python {minimum[0]}.{minimum[1]} 或更高版本", path=sys.executable)
-    required_tools = ["ffmpeg", "ffprobe"] if download_only else ["ffmpeg", "ffprobe", "hypit"]
+    required_tools = ["ffmpeg", "ffprobe", "hypit"] if need_hypit else ["ffmpeg", "ffprobe"]
     for name in required_tools:
         override = settings.get(name) if name == "hypit" else None
         launcher, reason = resolve_tool(name, override, workspace_dirs)
@@ -315,13 +316,14 @@ def check(config_path=None, timeout=30, download_only=False, download_provider=N
         record("python:requests", passed, "tool:python3 对应的环境未能导入 requests，请在该环境中安装或修复此包",
                path=sys.executable)
 
-    if not download_only:
+    if need_hypit:
         check_transcription(config, settings, timeout, record)
 
     return {
         "ok": not missing,
         "status": "local_dependencies_passed" if not missing else "local_dependencies_blocked",
         "download_provider": provider,
+        "analysis_mode": "download-only" if download_only else analysis_mode,
         "config_path": str(selected),
         "checks": checks,
         "missing_dependencies": missing,
@@ -338,6 +340,8 @@ def main(argv=None):
     parser.add_argument("--config", help="只读使用指定 v1/v2 JSON；默认使用用户主目录中的个人配置")
     parser.add_argument("--timeout", type=float, default=30, help="每条本地检查命令的超时秒数（1–120）")
     parser.add_argument("--download-only", action="store_true", help="只检查视频下载与文件验证所需的依赖")
+    parser.add_argument("--analysis-mode", choices=("multimodal", "hypit"), default="multimodal",
+                        help="拆解分析模式：multimodal=原生多模态音画直出（默认，仅需 FFmpeg/FFprobe）；hypit=本地 Whisper + Hypit 离线模式")
     parser.add_argument("--download-provider", choices=user_config.DOWNLOAD_PROVIDERS,
                         help="仅本次使用指定下载器。推荐红狐 wechat-video-downloader，也可选乔木 qiaomu-download")
     parser.add_argument("--workspace", type=Path, help="从临时目录执行时，指定实际项目根目录以查找已安装依赖")
@@ -349,7 +353,7 @@ def main(argv=None):
     if args.workspace is not None and not args.workspace.expanduser().is_dir():
         parser.error("--workspace 必须指向现有项目目录")
     result = check(args.config, args.timeout, args.download_only, args.download_provider,
-                   args.workspace, args.skill_root)
+                   args.workspace, args.skill_root, args.analysis_mode)
     emit(result)
     return 0 if result["ok"] else 2
 

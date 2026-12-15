@@ -12,7 +12,10 @@
 从 Agent 提供的 `SKILL.md` 文件路径取得实际安装目录 `SKILL_DIR`。以下命令中的 `python3` 可以换成当前可用的 Python 3 解释器（例如项目 venv 的绝对路径）。脚本的位置、项目根目录和成品保存目录可以各不相同。
 
 ```sh
+# 默认（路线 A 原生多模态音画直出，仅检查下载器 + FFmpeg/FFprobe）
 python3 "$SKILL_DIR/scripts/check_dependencies.py"
+# 路线 B 纯本地离线拆解（额外检查 Hypit 与本地 Whisper）
+python3 "$SKILL_DIR/scripts/check_dependencies.py" --analysis-mode hypit
 # 用户本次指定红狐且只要视频时
 python3 "$SKILL_DIR/scripts/check_dependencies.py" --download-provider wechat-video-downloader --download-only
 # 云电脑从临时目录启动任务时，加 --workspace "$PROJECT_DIR" 指向实际项目根目录
@@ -20,7 +23,7 @@ python3 "$SKILL_DIR/scripts/check_dependencies.py" --download-provider wechat-vi
 # 如有用户指定的配置，加 --config "$CONFIG_FILE"
 ```
 
-未选下载器时脚本返回 `status: download_provider_required` 并以 2 退出，应先询问选择。选定后读取 JSON 的 `download_provider`、`checks` 和 `missing_dependencies`。每项由 `dependency` 标识。从 `skill:<所选下载器名称>` 项的 `path` 取得上游目录。完整拆解还需读取 `tool:hypit` 的 `path`。`tool:python3.path` 是执行预检的同一解释器，后续用它运行下载脚本。如果 FFmpeg 等工具只在 `~/.local/bin` 等目录被找到，将相应目录加入下载进程的 PATH。预检只核对本地入口，实际媒体获取、识别和归档分别在使用时验证。
+未选下载器时脚本返回 `status: download_provider_required` 并以 2 退出，应先询问选择。选定后读取 JSON 的 `download_provider`、`analysis_mode`、`checks` 和 `missing_dependencies`。每项由 `dependency` 标识。从 `skill:<所选下载器名称>` 项的 `path` 取得上游目录。仅在选用路线 B（`--analysis-mode hypit`）离线拆解时，才额外检查并读取 `tool:hypit` 与 Whisper 路径。`tool:python3.path` 是执行预检的同一解释器，后续用它运行下载脚本。如果 FFmpeg 等工具只在 `~/.local/bin` 等目录被找到，将相应目录加入下载进程的 PATH。预检只核对本地入口，实际媒体获取、识别和归档分别在使用时验证。
 
 先使用当次 `--skill-root`、配置中的 `skill_roots`，再查工作区、Bela 安装目录的同级 Skill 和用户级目录。项目内识别 `.agents/skills`、`.claude/skills`、`.gemini/skills` 和 `.grok/skills`；从 Git 项目的子目录启动会查到该项目根。非 Git 项目或从其他工作区启动时可直接传 `--workspace`。用户级支持同名目录以及 `$CODEX_HOME/skills`、`$CLAUDE_CONFIG_DIR/skills`、`$GROK_HOME/skills`。skills CLI 的 Grok Build 安装目标使用 `.grok/skills`；Grok Bot 云电脑可使用通用 `.agents/skills`。若托管 Agent 使用其他挂载目录，把平台实际给出的技能目录或其父目录传给 `--skill-root`；长期复用时可记入 `skill_roots`。[Codex Skills](https://developers.openai.com/codex/skills/) · [Claude Code Skills](https://code.claude.com/docs/en/skills) · [Gemini CLI Skills](https://geminicli.com/docs/cli/skills/) · [skills CLI 支持的 Agent](https://github.com/vercel-labs/skills#supported-agents)
 
@@ -34,9 +37,9 @@ python3 "$SKILL_DIR/scripts/check_dependencies.py" --download-provider wechat-vi
 | qiaomu-download | 在用户的任务项目中运行 `npx skills add joeseesun/qiaomu-download --skill qiaomu-download -y`。沿用现有 Agent 和项目或全局范围；用户级安装才加 `-g`。首次用 npx 时可设 `npm_config_yes=true` 允许获取 skills CLI。安装后读取 `SKILL.md` 和 `references/wechat-video.md`。[上游安装说明](https://github.com/joeseesun/qiaomu-download) |
 | wechat-video-downloader | 在任务项目运行 `npx skills add https://github.com/redfox-data/redfox-community --skill wechat-video-downloader`，选择适用的 Agent 和原安装范围。使用所装目录的 `SKILL.md` 和 `scripts/parse_video_download.py`。[红狐官方目录](https://github.com/redfox-data/redfox-community/tree/main/skills/wechat-video-downloader) |
 | FFmpeg、FFprobe | 两条路线都用 FFmpeg / FFprobe 校验和压缩媒体。macOS 已有 Homebrew 时可运行 `brew install ffmpeg`，Linux 可用系统包管理器安装 ffmpeg。将安装目录加入本次进程 PATH 后复检。[FFmpeg 分发](https://ffmpeg.org/download.html) |
-| Hypit Skill | 完整拆解时运行 `npx skills add hypit-ai/hypit --skill hypit -y`，沿用当前安装范围。读取所装版本中的 `references/creation/reference-video.md`。[官方安装说明](https://github.com/hypit-ai/hypit/blob/main/docs/guide/skill.md) |
-| Hypit CLI | 优先用配置或现有项目的 `node_modules/.bin/hypit`。用户级 npm 前缀可写时运行 `npm install --global @hypit/hypit`；若默认前缀需提权，可执行 `npm install --global --prefix "$HOME/.local" @hypit/hypit`，将 `~/.local/bin` 加入本次 PATH。用 `hypit media --help` 核实媒体入口可用。[Hypit 分发说明](https://github.com/hypit-ai/hypit/blob/main/skills/hypit/references/environment/distribution.md) |
-| 本地 Whisper | 默认识别方式。已有 uv 时可用 `uv tool install --python 3.11 openai-whisper`，有 pipx 时可用 `pipx install openai-whisper`。也可以用兼容 Python 创建用户目录内的 venv，再用该 venv 的 pip 安装 `openai-whisper`，把 `tools.whisper` 指向其 CLI。[Whisper 安装说明](https://github.com/openai/whisper#setup) |
+| Hypit Skill（仅路线 B） | 选用 `--analysis-mode hypit` 离线拆解时运行 `npx skills add hypit-ai/hypit --skill hypit -y`，沿用当前安装范围。读取所装版本中的 `references/creation/reference-video.md`。[官方安装说明](https://github.com/hypit-ai/hypit/blob/main/docs/guide/skill.md) |
+| Hypit CLI（仅路线 B） | 仅路线 B 需要。优先用配置或现有项目的 `node_modules/.bin/hypit`。用户级 npm 前缀可写时运行 `npm install --global @hypit/hypit`；若默认前缀需提权，可执行 `npm install --global --prefix "$HOME/.local" @hypit/hypit`，将 `~/.local/bin` 加入本次 PATH。用 `hypit media --help` 核实媒体入口可用。[Hypit 分发说明](https://github.com/hypit-ai/hypit/blob/main/skills/hypit/references/environment/distribution.md) |
+| 本地 Whisper（仅路线 B） | 仅路线 B 离线识别需要。已有 uv 时可用 `uv tool install --python 3.11 openai-whisper`，有 pipx 时可用 `pipx install openai-whisper`。也可以用兼容 Python 创建用户目录内的 venv，再用该 venv 的 pip 安装 `openai-whisper`，把 `tools.whisper` 指向其 CLI。[Whisper 安装说明](https://github.com/openai/whisper#setup) |
 
 相应工具已就绪就继续所选任务。需要补装、实跑发现版本不兼容或用户要求更新时，按[定向更新](skill-updates.md)只核对涉及的依赖。乔木报告本地微信未连接时，按所安装版本处理连接、证书信任或系统代理。
 
