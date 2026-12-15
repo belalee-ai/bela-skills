@@ -8,7 +8,7 @@
       "title": "个人剪辑 2.0",
       "summary": "小红书与视频号剪辑的现行总入口。可直接剪出口播成片、制作 Vibe Motion 动效或交付 MCP 可编辑时间轴，支持毫秒级词轴卡点与交付前看图自审。",
       "path": "skills/bela-video-editing/SKILL.md",
-      "previousRepository": "https://github.com/belalee-ai/video-editing-workflow-bundle"
+      "previousRepository": "https://github.com/belalee-ai/bela-video-editing-workflow-bundle"
     },
     {
       "name": "bela-jindutiao",
@@ -16,7 +16,7 @@
       "title": "章节进度条",
       "summary": "为口播或录屏做章节进度条，并决定要不要人物叠层；时间按真实口播对齐。",
       "path": "skills/bela-jindutiao/SKILL.md",
-      "previousRepository": "https://github.com/belalee-ai/video-editing-workflow-bundle"
+      "previousRepository": "https://github.com/belalee-ai/bela-video-editing-workflow-bundle"
     },
     {
       "name": "bela-ip-pic",
@@ -31,7 +31,7 @@
       "title": "B-roll 配画",
       "summary": "按口播节点设计补充画面，含五种风格参考、人物连续性和分阶段验收。",
       "path": "skills/bela-broll/SKILL.md",
-      "previousRepository": "https://github.com/belalee-ai/video-editing-workflow-bundle"
+      "previousRepository": "https://github.com/belalee-ai/bela-video-editing-workflow-bundle"
     },
     {
       "name": "bela-wechat-channel-video-download-and-analysis",

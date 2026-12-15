@@ -31,7 +31,7 @@ Skill 从仓库根目录迁入 `skills/<name>/`。引用旧文件直链时，在
 
 | 旧仓库或本地名称 | 合集入口 |
 | --- | --- |
-| [video-editing-workflow-bundle](https://github.com/belalee-ai/video-editing-workflow-bundle) | [个人剪辑](skills/bela-video-editing/SKILL.md)、[章节进度条](skills/bela-jindutiao/SKILL.md)、[B-roll](skills/bela-broll/SKILL.md)、[贝拉小人物](skills/bela-ip-pic/SKILL.md)、[手绘漫画](skills/bela-hand-comic/SKILL.md)、[视频帧艺术化](skills/bela-videoframe-art/SKILL.md) |
+| [bela-video-editing-workflow-bundle](https://github.com/belalee-ai/bela-video-editing-workflow-bundle) | [个人剪辑](skills/bela-video-editing/SKILL.md)、[章节进度条](skills/bela-jindutiao/SKILL.md)、[B-roll](skills/bela-broll/SKILL.md)、[贝拉小人物](skills/bela-ip-pic/SKILL.md)、[手绘漫画](skills/bela-hand-comic/SKILL.md)、[视频帧艺术化](skills/bela-videoframe-art/SKILL.md) |
 | [bela-hand-comic](https://github.com/belalee-ai/bela-hand-comic) | [`bela-hand-comic`](skills/bela-hand-comic/SKILL.md) |
 | [bela-videoframe-art](https://github.com/belalee-ai/bela-videoframe-art) | [`bela-videoframe-art`](skills/bela-videoframe-art/SKILL.md) |
 | `lidali-ai-content-editing` | [`bela-video-editing`](skills/bela-video-editing/SKILL.md) |
