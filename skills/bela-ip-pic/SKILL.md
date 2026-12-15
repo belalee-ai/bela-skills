@@ -1,6 +1,6 @@
 ---
 name: bela-ip-pic
-description: Generate or edit original visual works featuring Lidali's consistent Bela small-person IP across her confirmed hand-drawn style branches. Use when the user asks for 贝拉小人物、Bella IP、我的小人物 IP、个人 IP 出镜、沿用这个短发女孩，or an AI-account original visual where Bela should recur. Do not use to alter the contents of authentic screenshots or recordings.。收录于 bela-skills。
+description: Generate or edit original visual works featuring Lidali's consistent Bela small-person IP across her confirmed hand-drawn style branches. Use when the user asks for 贝拉小人物、Bella IP、我的小人物 IP、个人 IP 出镜、沿用这个短发女孩, or an AI-account original visual where Bela should recur. Do not use to alter authentic screenshots or recordings. 收录于 bela-skills。
 ---
 
 # Bela IP Pic
@@ -10,7 +10,7 @@ description: Generate or edit original visual works featuring Lidali's consisten
 ## 开始前
 
 1. 完整读取 [references/character-style.md](references/character-style.md)。
-2. 生成或编辑图片时使用当前 `imagegen` Skill 的默认内置图片流程。
+2. **通用多模态生图/改图路由**：优先调用当前宿主内置且支持多参考图的生图/编辑工具（如 `image-generator` / 原生生图工具）；其次使用已配置的图像 MCP、CLI 或 `imagegen` Skill。纯文字环境诚实说明无法直接出图，只交付选定参考图清单与完整提示词，不冒充已生成。
 3. 先确认本次最小交付：用途、画幅、贝拉在做什么、她是主角还是旁白、画面内准确文字。缺少但不影响方向的信息可合理补全，不因普通构图细节停下来追问。
 4. 新系列或新视觉方向先生成一张代表性 Demo；单张任务可直接生成。Demo 未确认前不批量扩展。
 
@@ -71,7 +71,9 @@ description: Generate or edit original visual works featuring Lidali's consisten
 
 身份锚点保持不变；动作、表情、大小和站位根据内容变化。确需换装时仍保留发型、脸、右手环、头身比例和行动派气质。
 
-## 验收
+## 交付前看图自检（Self-QA）
+
+生成或编辑完成后，**必须用视觉工具实际读回成品图**逐项验收（调用成功不等于视觉通过）：
 
 - 第一眼能认出是同一个贝拉，而不是普通短发女孩。
 - 手环在贝拉自己的解剖学右手腕，转身或换边后没有戴反。
@@ -81,4 +83,4 @@ description: Generate or edit original visual works featuring Lidali's consisten
 - 中文原文准确，没有多字、错字或水印。
 - 真实录屏、截图和结果没有被插画篡改或冒充。
 
-未通过时只做一次单点修正，再重新查看成片。最终报告保存路径、画幅、使用的参考图和当前状态；项目使用的确认图必须保存进项目目录。
+任一项未通过时，将当前成片作为第一编辑目标、搭配原角色参考图做**单点局部精修**（不要推倒重画），修完再看图复验。最终报告保存路径、画幅、使用的参考图和当前状态；项目使用的确认图必须保存进项目目录。

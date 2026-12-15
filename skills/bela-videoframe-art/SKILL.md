@@ -1,6 +1,6 @@
 ---
 name: bela-videoframe-art
-description: Guide the user on what video or still image to upload, assess negative space, line rhythm, subject scale, material texture, and collage potential, recommend suitable frame-and-style combinations, extract trustworthy candidate stills from local MP4/MOV or other ffmpeg-readable video, and translate approved frames through a curated reductive, print-based, collage, and editorial art library with image editing and quality gates. Use for requests such as 视频选帧、从视频截一帧做艺术图、上传什么素材、这张图适合什么风格、撕纸解构拼贴、极简木刻版画、柔性包豪斯几何、地理抽象拼贴、Riso孔版叠印、马蒂斯式剪纸色域、瑞日留白编辑风、单版压印绘画、日照留白摄影、当代线性构成、色域地景绘画、诗性水墨叙事、大地色氛围绘画, or for extending this workflow with another visual style pack.。收录于 bela-skills。
+description: Use for 视频选帧、从视频截一帧做艺术图、上传什么素材、这张图适合什么风格, or turning a local video/still into traceable editorial art across 13 curated print, collage, and reductive styles (撕纸解构拼贴、极简木刻版画、柔性包豪斯几何、地理抽象拼贴、Riso孔版叠印、马蒂斯式剪纸色域、瑞日留白编辑风、单版压印绘画、日照留白摄影、当代线性构成、色域地景绘画、诗性水墨叙事、大地色氛围绘画) with deterministic ffmpeg extraction and quality gates. 收录于 bela-skills。
 ---
 
 # Bela VideoFrame Art
@@ -60,7 +60,7 @@ Before the first video run in a new environment, run:
 python3 <skill-dir>/scripts/check_environment.py
 ```
 
-Stop if Python is older than 3.9, `ffmpeg` or `ffprobe` is unavailable, or Pillow is unavailable. Frame extraction depends on local executables; image generation additionally depends on a runtime tool that can edit a local reference image. The preprocessing, frame-selection, style-routing, and prompt-building steps are host-neutral and work in both Codex and Claude Code.
+Stop if Python is older than 3.9, `ffmpeg` or `ffprobe` is unavailable, or Pillow is unavailable. Frame extraction depends on local executables; image generation additionally depends on a runtime tool that can edit a local reference image. The preprocessing, frame-selection, style-routing, and prompt-building steps are host-neutral and work across modern Skill-capable agents (Claude Code, Codex, Cursor, Antigravity, Gemini CLI, etc.).
 
 - In `video mode`, support any format ffmpeg can decode; MP4 and MOV are the primary tested formats.
 - In `still mode`, accept a clean raster image such as PNG, JPEG, or HEIC when the environment can read it. Inspect the full image, preserve the original file, create `selected-frame.png` only when a project-local working copy is needed, and skip Steps 2–4. If the runtime cannot inspect or edit HEIC directly, convert a project-local working copy to PNG without replacing the original.
@@ -90,7 +90,7 @@ python3 <skill-dir>/scripts/extract_candidates.py <video-path> --output-dir <fre
 python3 <skill-dir>/scripts/build_contact_sheet.py <fresh-candidate-dir>/candidates.json --output <fresh-candidate-dir>/contact-sheet.jpg
 ```
 
-The extractor combines timeline coverage, scene-change supplements for videos up to 10 minutes, and local sharpness/exposure scoring. Treat its score only as a technical filter; it does not judge narrative importance, facial expression, privacy, or aesthetics.
+The extractor combines timeline coverage, scene-change supplements for videos up to 10 minutes, and local sharpness/exposure scoring. Treat its score only as a technical filter; it does not judge narrative importance, facial expression, privacy, or aesthetics. When the current host supports native multimodal video understanding, you may also preview the clip directly to catch peak micro-moments between sampled intervals, then still extract the exact timestamp deterministically via `extract_exact_frame.py` after user confirmation.
 
 Inspect the contact sheet visually before presenting it. Exclude obvious black frames, motion smears, half-blinks, occluded subjects, intrusive overlays, sensitive UI, or frames that do not carry a clear subject/action. If too few usable frames remain, rerun around promising timestamps or request another source clip.
 
@@ -171,11 +171,11 @@ If no style is specified, recommend one primary style and up to two alternatives
 
 ### 7. Generate by editing the source frame
 
-Read [references/generation-contract.md](references/generation-contract.md). First check whether the current runtime exposes an image-generation or image-editing tool that accepts a local reference image.
+Read [references/generation-contract.md](references/generation-contract.md). Route dynamically by checking what reference-capable image-editing tool the current runtime provides:
 
-- In Codex, use the built-in image-generation tool when it is available, in edit/style-transfer mode.
-- In Claude Code, use a configured MCP server, plugin, or API only when it can accept the local selected frame as an edit reference. Do not assume that plain Claude Code includes this image-editing capability.
-- If no compatible image-editing tool is available, stop after preparing the selected frame, reality analysis, chosen style, ratio, and copyable generation prompt. Mark the run as `图片生成工具待配置`; do not claim that an image was generated.
+- **Host-native image editor (preferred)**: Use the built-in image-generation/editing tool (e.g., `image-generator`, native multimodal edit tool, or Codex image tool) in reference-edit / style-transfer mode whenever available.
+- **Configured MCP / plugin / CLI**: If the host has no built-in image editor, use a configured MCP server, plugin, or API that explicitly accepts the local selected frame as an edit reference. Never assume a text-only host includes this capability.
+- **Honest fallback**: If no compatible reference-image editing tool is available, stop after preparing the selected frame, reality analysis, chosen style, ratio, and copyable generation prompt. Mark the run as `图片生成工具待配置`; do not claim that an image was generated.
 
 When generation is available, inspect the local selected frame with the image viewer and pass its local path as the sole edit reference. Use CLI/API fallback only after the user explicitly chooses it.
 

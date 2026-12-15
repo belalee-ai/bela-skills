@@ -14,7 +14,7 @@ Do not pass the contact sheet as an image reference. Do not use unlicensed inspi
 
 1. Inspect the local selected frame with the image viewer.
 2. Check whether the current runtime has an image-generation or image-editing tool that accepts a local reference image.
-3. In Codex, use built-in image generation in `style-transfer` edit mode when available. In Claude Code, use a configured MCP server, plugin, or API only when it supports local-reference editing.
+3. Prefer the current host's built-in reference-capable image editor (e.g., `image-generator`, native multimodal image edit tool, or Codex image tool) in `style-transfer` edit mode when available; otherwise use a configured MCP server, plugin, or API that explicitly accepts the local selected frame as an edit reference. Never assume a text-only host includes this capability.
 4. If no compatible tool exists, stop before generation and deliver the selected frame plus the completed prompt scaffold. Record `generation_tool` as `null`, `generation_mode` as `prompt-only-fallback`, `final_image` as `null`, and `status` as `图片生成工具待配置`.
 5. When a compatible tool exists, pass the selected local frame as the referenced image path.
 6. Use one call per requested style or distinct concept.
