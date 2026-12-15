@@ -1,4 +1,0 @@
-interface:
-  display_name: "Bela: WeChat Channels Download & Analysis"
-  short_description: "Save videos, transcripts, and breakdowns locally or to Feishu"
-  default_prompt: "使用 $bela-wechat-channel-video-download-and-analysis 下载并拆解一条视频号作品。"

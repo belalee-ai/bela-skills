@@ -66,7 +66,7 @@ npx skills add belalee-ai/bela-skills --skill bela-hand-comic
 | [动效与视觉](#动效与视觉) | 6 | 做章节进度条、手绘图解、视频帧艺术图、App 图标与手写字体 |
 | [拆解与归档](#拆解与归档) | 1 | 下载视频号作品，整理带时间码口播稿和配图拆解报告 |
 | [日常实用工具](#日常实用工具) | 1 | 批量压缩图片、调整尺寸和转换格式 |
-| 选题与口播 / 阅读与沟通 / 开发与发布 / 信息简报 | 0 | 2026-12-12 合集精简后暂空，历史版本见 [MIGRATION.md](MIGRATION.md#历史版本) |
+| 选题与口播 / 阅读与沟通 / 开发与发布 / 信息简报 | 0 | 2026-12-12 合集精简后暂空，历史版本见 [docs/MIGRATION.md](docs/MIGRATION.md#历史版本) |
 
 ### 视频制作
 
@@ -104,11 +104,11 @@ npx skills add belalee-ai/bela-skills --skill bela-hand-comic
 
 <table>
 <tr>
-<td width="50%"><a href="skills/bela-hand-comic/docs/diagram-demos.md"><img src="skills/bela-hand-comic/docs/images/demo-flowchart.webp" alt="白底墨线流程图，展示角色设计步骤"></a><br><b>手绘漫画 · 流程图</b><br>用分支和箭头讲清步骤、判断和返工。</td>
-<td width="50%"><a href="skills/bela-hand-comic/docs/diagram-demos.md"><img src="skills/bela-hand-comic/docs/images/demo-simple-knowledge-card.webp" alt="简约知识卡，讲解 Jev 在应用中的位置"></a><br><b>手绘漫画 · 简约知识卡</b><br>用一张图说明模块关系。更多示例见<a href="skills/bela-hand-comic/docs/diagram-demos.md">手绘图库</a>。</td>
+<td width="50%"><a href="skills/bela-hand-comic/references/diagram-demos.md"><img src="docs/previews/bela-hand-comic-flowchart.webp" alt="白底墨线流程图，展示角色设计步骤"></a><br><b>手绘漫画 · 流程图</b><br>用分支和箭头讲清步骤、判断和返工。</td>
+<td width="50%"><a href="skills/bela-hand-comic/references/diagram-demos.md"><img src="docs/previews/bela-hand-comic-knowledge-card.webp" alt="简约知识卡，讲解 Jev 在应用中的位置"></a><br><b>手绘漫画 · 简约知识卡</b><br>用一张图说明模块关系。更多示例见<a href="skills/bela-hand-comic/references/diagram-demos.md">手绘图库</a>。</td>
 </tr>
 <tr>
-<td width="50%"><a href="skills/bela-jindutiao/SKILL.md"><img src="skills/bela-jindutiao/assets/preview.png" alt="章节进度条静态预览，三章从左向右填充"></a><br><b>章节进度条 · 静态预览</b><br>演示三章进度填充，实际制作时按真实口播词轴校时。</td>
+<td width="50%"><a href="skills/bela-jindutiao/SKILL.md"><img src="docs/previews/bela-jindutiao-preview.png" alt="章节进度条静态预览，三章从左向右填充"></a><br><b>章节进度条 · 静态预览</b><br>演示三章进度填充，实际制作时按真实口播词轴校时。</td>
 <td width="50%"><a href="skills/bela-broll/references/style-routing.md"><img src="skills/bela-broll/assets/styles/s02-apple-minimal-triptych.png" alt="B-roll 的 S02 简约贴纸风格参考图"></a><br><b>B-roll · 简约贴纸风格参考</b><br>可对照<a href="skills/bela-broll/references/style-routing.md">五种风格参考</a>按镜头自由选画法。</td>
 </tr>
 </table>
@@ -189,8 +189,8 @@ cp -r /tmp/bela-skills/skills/bela-hand-comic .claude/skills/
 <details>
 <summary><strong>目录结构与维护规范</strong></summary>
 
-- 对外分发的 Skill 统一放在 `skills/<name>/`，目录名与 YAML `name` 一致。新增、改名或下架时，同步更新 `README.md`、`README.en.md`、[`skills.json`](skills.json)、[`skills.sh.json`](skills.sh.json) 与 [MIGRATION.md](MIGRATION.md)。
-- `.agents/skills/` 下的 `find-skills`、`skill-creator` 与 `darwin-skill` 供维护者检索、编写与盲评验收使用。详见 [维护规范](AGENTS.md) 与 [项目决策](MEMORY.md)。
+- 对外分发的 Skill 统一放在 `skills/<name>/`，严格遵循 Agent Skills 规范（仅含 `SKILL.md` 及按需的 `scripts/`、`references/`、`assets/`；不外显多余文档、测试或维护工具），目录名与 YAML `name` 一致。
+- 仓库展示预览与迁移记录存放在 `docs/`，开发单测存放在 `tests/`，根目录统一提供 [LICENSE](LICENSE)。新增、改名或下架时，同步更新 `README.md`、`README.en.md`、[`skills.json`](skills.json)、[`skills.sh.json`](skills.sh.json) 与 [迁移清单](docs/MIGRATION.md)。详见 [维护规范](AGENTS.md)。
 
 </details>
 
@@ -198,12 +198,13 @@ cp -r /tmp/bela-skills/skills/bela-hand-comic .claude/skills/
 
 ## 更新记录
 
+- **2026-12-14（Skill 格式规范化与仓库瘦身）**：按 Agent Skills 标准重构根目录与 10 个 Skill 目录——移除不应外显的本地维护工具（`.agents/`、`.claude/`、`skills-lock.json`）、过时内部备忘（`MEMORY.md`、`CLAUDE.md`）、非标准 `agents/openai.yaml` 与随包展示/测试文件，将迁移清单与预览图归入 `docs/`、单测归入 `tests/`，统一根 `LICENSE`、YAML `metadata.version` 与英文素材文件名，并无损/高质量压缩 `assets/` 超大 PNG 原图。
 - **2026-12-14（Skill 能力升级）**：结合最新多模态与本地工具能力升级 7 个 Skill —— `bela-tiny-png` 新增默认零 Key 本地离线引擎；`bela-wechat-channel-video-download-and-analysis` 新增原生多模态音画直出路线；`bela-hand-comic` / `bela-ip-pic` / `bela-videoframe-art` 升级通用多模态路由与看图自检闭环；`bela-jindutiao` / `bela-broll` 对齐 `HyperFrames` / 透明叠层双轨架构。
 - **2026-12-14（双语文档）**：完善中英文双语 README（新增 [README.en.md](./README.en.md)），整理分类总览与 AI 一句话安装指引，修复 `MIGRATION.md` 与 `skills.json` 中的旧仓库链接。
-- **2026-12-12**：精简为 10 个核心高频 Skill，移除已退役工作流依赖，上线按任务找 Skill 导航与案例预览（详见 [MIGRATION.md](MIGRATION.md)）。
+- **2026-12-12**：精简为 10 个核心高频 Skill，移除已退役工作流依赖，上线按任务找 Skill 导航与案例预览（详见 [docs/MIGRATION.md](docs/MIGRATION.md)）。
 - **2026-12-10**：精简 `bela-video-editing` 参考资料并加入交付前看图自审门禁（Self-QA）。
 - **2026-11-15**：将全部 Skill 统一迁入 `skills/<name>/` 一层目录结构并接入 `skills.sh` 分发。
 
 ---
 
-[skills.sh 合集页](https://skills.sh/belalee-ai/bela-skills) · [机器目录 `skills.json`](skills.json) · [迁移清单](MIGRATION.md) · [维护规范](AGENTS.md)
+[skills.sh 合集页](https://skills.sh/belalee-ai/bela-skills) · [机器目录 `skills.json`](skills.json) · [迁移清单](docs/MIGRATION.md) · [维护规范](AGENTS.md) · [MIT 许可](LICENSE)

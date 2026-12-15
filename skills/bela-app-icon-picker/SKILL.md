@@ -8,6 +8,8 @@ description: >
   “下载图标”“找图标”“应用图标”“App logo”“提取/抠出软件图标”，以及为
   设计素材、PPT、封面、文章或图标库收集 App 图片。英文请求如 get/download/
   extract/collect app icon or app logo 也应触发。
+metadata:
+  version: "1.0.0"
 ---
 
 # Bela App Icon Picker

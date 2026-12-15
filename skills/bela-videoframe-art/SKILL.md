@@ -1,6 +1,8 @@
 ---
 name: bela-videoframe-art
 description: Use for 视频选帧、从视频截一帧做艺术图、上传什么素材、这张图适合什么风格, or turning a local video/still into traceable editorial art across 13 curated print, collage, and reductive styles (撕纸解构拼贴、极简木刻版画、柔性包豪斯几何、地理抽象拼贴、Riso孔版叠印、马蒂斯式剪纸色域、瑞日留白编辑风、单版压印绘画、日照留白摄影、当代线性构成、色域地景绘画、诗性水墨叙事、大地色氛围绘画) with deterministic ffmpeg extraction and quality gates. 收录于 bela-skills。
+metadata:
+  version: "1.1.0"
 ---
 
 # Bela VideoFrame Art

@@ -1,6 +1,8 @@
 ---
 name: bela-jindutiao
 description: 给口播或录屏视频制作、修改语音章节进度条与人物陪伴叠层。支持无标签/有章节、无人物/固定/跟随，按真实词级时间同步，支持 HyperFrames/Remotion 透明视频叠层直出（适配任意剪辑软件/FFmpeg）与 ChatCut/Editroom 可编辑工程双轨交付。当用户说加章节进度条、做视频进度条、给口播加导航条、进度条加小人、或修改进度条样式与时间时触发。收录于 bela-skills。
+metadata:
+  version: "2.0.0"
 ---
 
 # 语音章节进度条与人物陪伴

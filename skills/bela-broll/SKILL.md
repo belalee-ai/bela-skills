@@ -1,6 +1,8 @@
 ---
 name: bela-broll
 description: 当口播、分镜需要配 B-roll 画面、人物插图、剧情动画或视觉隐喻时使用；根据视频内容先确认画幅、风格与人物设置，再按需生成补充画面。收录于 bela-skills。
+metadata:
+  version: "1.1.0"
 ---
 
 # B-roll 素材导演

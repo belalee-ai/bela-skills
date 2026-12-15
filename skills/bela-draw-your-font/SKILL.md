@@ -1,6 +1,8 @@
 ---
 name: bela-draw-your-font
 description: 从手写字照片生成可安装字体，支持手写模板和笔画细化。 Turn a photo of handwriting into a real installable font (TTF/WOFF/WOFF2). Use when the user shares a photo of handwritten letters and wants a font, asks to "make my font", "handwriting font", "turn my handwriting into a font", "font from this photo/image", asks for a handwriting font template, or wants to refine a font made earlier (smoother, thicker, fix a letter). Not for choosing, recommending, or identifying existing fonts - only for creating a font from the user's own handwriting.
+metadata:
+  version: "1.0.0"
 ---
 
 # 手写字转字体

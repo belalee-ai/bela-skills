@@ -129,7 +129,7 @@ def public_sources(sources):
 
 
 def migrated_config(data, previous):
-    final = read_json(SKILL_DIRECTORY / "config.example.json")
+    final = read_json(SKILL_DIRECTORY / "assets" / "config.example.json")
     for section in ("transcription", "tools"):
         values = data.get(section, {})
         if not isinstance(values, dict):
@@ -213,7 +213,7 @@ def load_settings(path):
         mode = path.lstat().st_mode
     except FileNotFoundError:
         old = legacy_path()
-        data = migrated_config(read_json(old), old) if old else read_json(SKILL_DIRECTORY / "config.example.json")
+        data = migrated_config(read_json(old), old) if old else read_json(SKILL_DIRECTORY / "assets" / "config.example.json")
         return None, data
     if not stat.S_ISREG(mode):
         raise ValueError("个人配置文件需为普通文件")

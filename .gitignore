@@ -9,5 +9,8 @@ node_modules/
 !.env.template
 config.local.json
 user-config.json
+.agents/
+.claude/
+skills-lock.json
 /work/
 /outputs/

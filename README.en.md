@@ -66,7 +66,7 @@ Or run `npx skills add belalee-ai/bela-skills` to browse and select interactivel
 | [Motion & Visuals](#motion--visuals) | 6 | Chapter progress bars, hand-drawn explainers, frame-to-art, app icons, handwriting fonts |
 | [Analysis & Archiving](#analysis--archiving) | 1 | Downloading WeChat Channels videos with timecoded transcripts & illustrated breakdowns |
 | [Everyday Utilities](#everyday-utilities) | 1 | Batch image compression, resizing, and format conversion |
-| Topic & Script / Reading & Comms / Publishing / Briefings | 0 | Retired during the 2026-12-12 slimming — see [MIGRATION.md](MIGRATION.md#历史版本) for archived snapshots |
+| Topic & Script / Reading & Comms / Publishing / Briefings | 0 | Retired during the 2026-12-12 slimming — see [docs/MIGRATION.md](docs/MIGRATION.md#历史版本) for archived snapshots |
 
 ### Video Production
 
@@ -104,11 +104,11 @@ Or run `npx skills add belalee-ai/bela-skills` to browse and select interactivel
 
 <table>
 <tr>
-<td width="50%"><a href="skills/bela-hand-comic/docs/diagram-demos.md"><img src="skills/bela-hand-comic/docs/images/demo-flowchart.webp" alt="Ink-on-white hand-drawn flowchart showing character design steps"></a><br><b>Hand-Drawn Comic · Flowchart</b><br>Branches and rework arrows on a crisp white canvas.</td>
-<td width="50%"><a href="skills/bela-hand-comic/docs/diagram-demos.md"><img src="skills/bela-hand-comic/docs/images/demo-simple-knowledge-card.webp" alt="Minimal hand-drawn knowledge card illustrating module structure"></a><br><b>Hand-Drawn Comic · Knowledge Card</b><br>Clear visual hierarchy for technical explainers.</td>
+<td width="50%"><a href="skills/bela-hand-comic/references/diagram-demos.md"><img src="docs/previews/bela-hand-comic-flowchart.webp" alt="Ink-on-white hand-drawn flowchart showing character design steps"></a><br><b>Hand-Drawn Comic · Flowchart</b><br>Branches and rework arrows on a crisp white canvas.</td>
+<td width="50%"><a href="skills/bela-hand-comic/references/diagram-demos.md"><img src="docs/previews/bela-hand-comic-knowledge-card.webp" alt="Minimal hand-drawn knowledge card illustrating module structure"></a><br><b>Hand-Drawn Comic · Knowledge Card</b><br>Clear visual hierarchy for technical explainers.</td>
 </tr>
 <tr>
-<td width="50%"><a href="skills/bela-jindutiao/SKILL.md"><img src="skills/bela-jindutiao/assets/preview.png" alt="Static preview of three-chapter speech progress bar"></a><br><b>Chapter Progress Bar · Preview</b><br>Deterministic progress bar synced to real word timestamps in production.</td>
+<td width="50%"><a href="skills/bela-jindutiao/SKILL.md"><img src="docs/previews/bela-jindutiao-preview.png" alt="Static preview of three-chapter speech progress bar"></a><br><b>Chapter Progress Bar · Preview</b><br>Deterministic progress bar synced to real word timestamps in production.</td>
 <td width="50%"><a href="skills/bela-broll/references/style-routing.md"><img src="skills/bela-broll/assets/styles/s02-apple-minimal-triptych.png" alt="B-roll S02 minimal sticker style reference sheet"></a><br><b>B-roll · Minimal Sticker Reference</b><br>One of five bundled visual style directions.</td>
 </tr>
 </table>
@@ -182,12 +182,13 @@ Installing a skill provides instructions, scripts, and bundled references; exter
 
 ## Changelog
 
+- **2026-12-14 (Agent Skills Standardization & Repo Slimming)**: Aligned the repo root and all 10 skill folders to the Agent Skills spec — removed exposed maintainer tooling (`.agents/`, `.claude/`, `skills-lock.json`), stale internal notes (`MEMORY.md`, `CLAUDE.md`), non-standard `agents/openai.yaml`, and non-runtime docs/tests inside skill bundles; moved previews & migration log into `docs/`, unit tests into `tests/`, added root `LICENSE`, standardized `metadata.version` & ASCII asset filenames, and compressed oversized PNG assets.
 - **2026-12-14 (Modern Model & Local Upgrades)**: Upgraded 7 skills — added default local zero-key offline engine to `bela-tiny-png`, native multimodal direct audio+video analysis to `bela-wechat-channel-video-download-and-analysis`, universal multimodal routing + visual Self-QA to `bela-hand-comic` / `bela-ip-pic` / `bela-videoframe-art`, and `HyperFrames` transparent overlay support to `bela-jindutiao` & `bela-broll`.
 - **2026-12-14 (Bilingual Docs)**: Added full English `README.en.md` with top language switcher, refreshed AI-assisted install flow, and fixed legacy repository links in `MIGRATION.md` & `skills.json`.
-- **2026-12-12**: Streamlined collection to 10 high-leverage skills and added task-based navigation & visual examples ([MIGRATION.md](MIGRATION.md)).
+- **2026-12-12**: Streamlined collection to 10 high-leverage skills and added task-based navigation & visual examples ([docs/MIGRATION.md](docs/MIGRATION.md)).
 - **2026-12-10**: Trimmed `bela-video-editing` references and introduced pre-delivery visual Self-QA gates.
 - **2026-11-15**: Standardized all skills under `skills/<name>/` and enabled `skills.sh` distribution.
 
 ---
 
-[skills.sh Collection](https://skills.sh/belalee-ai/bela-skills) · [Machine Catalog `skills.json`](skills.json) · [Migration Log](MIGRATION.md) · [Maintainer Guide](AGENTS.md)
+[skills.sh Collection](https://skills.sh/belalee-ai/bela-skills) · [Machine Catalog `skills.json`](skills.json) · [Migration Log](docs/MIGRATION.md) · [Maintainer Guide](AGENTS.md) · [MIT License](LICENSE)

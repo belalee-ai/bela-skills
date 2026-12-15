@@ -1,6 +1,8 @@
 ---
 name: bela-ip-pic
 description: Generate or edit original visual works featuring Lidali's consistent Bela small-person IP across her confirmed hand-drawn style branches. Use when the user asks for 贝拉小人物、Bella IP、我的小人物 IP、个人 IP 出镜、沿用这个短发女孩, or an AI-account original visual where Bela should recur. Do not use to alter authentic screenshots or recordings. 收录于 bela-skills。
+metadata:
+  version: "1.1.0"
 ---
 
 # Bela IP Pic
