@@ -161,13 +161,13 @@ Installing a skill provides instructions, scripts, and bundled references; exter
 | --- | --- |
 | `bela-video-editing` | FFmpeg, motion renderer (HyperFrames/Remotion), or timeline MCP depending on route; pair with `bela-jindutiao` for chapter bars. |
 | `bela-broll` | Script or timeline plus a chosen visual backend ([backend-routing.md](skills/bela-broll/references/backend-routing.md)). |
-| `bela-jindutiao` | Final narration audio, word timestamps, and target editor (ChatCut primary). |
-| `bela-hand-comic`, `bela-ip-pic` | Image generation/editing tool supporting reference images (`bela-ip-pic` is specifically for Bela's personal IP). |
-| `bela-videoframe-art` | Python ≥ 3.9, Pillow, FFmpeg/ffprobe, plus a local-reference image editor for final rendering. |
+| `bela-jindutiao` | Final narration audio & word timestamps; supports transparent alpha video export (`HyperFrames`/`Remotion`) or editable timelines (`ChatCut`/`Editroom`). |
+| `bela-hand-comic`, `bela-ip-pic` | Dynamically routes to host-native or configured reference-image generators with mandatory post-generation visual Self-QA (`bela-ip-pic` is specifically for Bela's personal IP). |
+| `bela-videoframe-art` | Python ≥ 3.9, Pillow, FFmpeg/ffprobe; supports optional native video pre-scan and universal reference-image editor routing. |
 | `bela-app-icon-picker` | Python 3 + Pillow; internet access for App Store lookups. |
 | `bela-draw-your-font` | Node.js ≥ 18; builds fonts locally. Adapted from [draw-your-font](https://github.com/danilo-znamerovszkij/draw-your-font) ([MIT](skills/bela-draw-your-font/LICENSE)). |
-| `bela-wechat-channel-video-download-and-analysis` | RedFox (`REDFOX_API_KEY`) or Qiaomu downloader, FFmpeg, optional Whisper/Hypit & Lark CLI ([setup guide](skills/bela-wechat-channel-video-download-and-analysis/references/setup-and-updates.md)). |
-| `bela-tiny-png` | TinyPNG API key & Python deps; uploads images to TinyPNG servers (watch monthly quota). |
+| `bela-wechat-channel-video-download-and-analysis` | RedFox (`REDFOX_API_KEY`) or Qiaomu downloader; prefers **native multimodal audio+video analysis** (FFmpeg only) with offline Whisper + Hypit fallback; optional Lark CLI ([setup guide](skills/bela-wechat-channel-video-download-and-analysis/references/setup-and-updates.md)). |
+| `bela-tiny-png` | **Local zero-key offline engine by default** (Python 3 + Pillow, no uploads, no quota limits); optional `--engine tinypng` cloud mode with a TinyPNG API key. |
 
 ---
 
@@ -182,7 +182,8 @@ Installing a skill provides instructions, scripts, and bundled references; exter
 
 ## Changelog
 
-- **2026-12-14**: Added full English `README.en.md` with top language switcher, refreshed AI-assisted install flow, and fixed legacy repository links in `MIGRATION.md` & `skills.json`.
+- **2026-12-14 (Modern Model & Local Upgrades)**: Upgraded 7 skills — added default local zero-key offline engine to `bela-tiny-png`, native multimodal direct audio+video analysis to `bela-wechat-channel-video-download-and-analysis`, universal multimodal routing + visual Self-QA to `bela-hand-comic` / `bela-ip-pic` / `bela-videoframe-art`, and `HyperFrames` transparent overlay support to `bela-jindutiao` & `bela-broll`.
+- **2026-12-14 (Bilingual Docs)**: Added full English `README.en.md` with top language switcher, refreshed AI-assisted install flow, and fixed legacy repository links in `MIGRATION.md` & `skills.json`.
 - **2026-12-12**: Streamlined collection to 10 high-leverage skills and added task-based navigation & visual examples ([MIGRATION.md](MIGRATION.md)).
 - **2026-12-10**: Trimmed `bela-video-editing` references and introduced pre-delivery visual Self-QA gates.
 - **2026-11-15**: Standardized all skills under `skills/<name>/` and enabled `skills.sh` distribution.

@@ -167,13 +167,13 @@ cp -r /tmp/bela-skills/skills/bela-hand-comic .claude/skills/
 | --- | --- |
 | `bela-video-editing` | 作者的个人剪辑流程；按交付方式准备 FFmpeg、动效工具或 MCP 时间轴，需要进度条时另装 `bela-jindutiao`。 |
 | `bela-broll` | 准备口播或分镜；按静帧、拼贴或动画选择 [制作工具](skills/bela-broll/references/backend-routing.md)。 |
-| `bela-jindutiao` | 准备唯一口播音频、词级时间与工程参数；可编辑工程以 ChatCut 为主。 |
-| `bela-hand-comic`、`bela-ip-pic` | 需当前 Agent 具备图片生成/编辑能力；前者支持自定义角色，后者专用于作者 Bela IP。 |
-| `bela-videoframe-art` | Python ≥ 3.9、Pillow、FFmpeg / ffprobe；直接出图另需支持本地参考图编辑的工具。 |
+| `bela-jindutiao` | 准备唯一口播音频、词级时间与工程参数；支持 `HyperFrames`/`Remotion` 透明叠层视频直出，或 `ChatCut`/`Editroom` 可编辑工程。 |
+| `bela-hand-comic`、`bela-ip-pic` | 自动路由当前宿主内置或已配置的参考图生图/编辑工具，交付前强制看图自检；前者支持自定义角色，后者专用于作者 Bela IP。 |
+| `bela-videoframe-art` | Python ≥ 3.9、Pillow、FFmpeg / ffprobe；支持宿主原生视频预审辅助选帧与通用参考图编辑路由。 |
 | `bela-app-icon-picker` | Python 3 和 Pillow；从 App Store 拉取图标时需联网。 |
 | `bela-draw-your-font` | Node.js ≥ 18；首次运行需联网下载 CLI，字体在本地生成。改编自 [draw-your-font](https://github.com/danilo-znamerovszkij/draw-your-font)（[MIT](skills/bela-draw-your-font/LICENSE)）。 |
-| `bela-wechat-channel-video-download-and-analysis` | 红狐（需 `REDFOX_API_KEY`）与乔木（本机微信）二选一；压缩用 FFmpeg，完整拆解另需 Whisper 与 Hypit，归档飞书需飞书 CLI。[配置指南](skills/bela-wechat-channel-video-download-and-analysis/references/setup-and-updates.md) |
-| `bela-tiny-png` | TinyPNG API 密钥与 Python 依赖；运行时会上传待处理图片，请留意免费额度。 |
+| `bela-wechat-channel-video-download-and-analysis` | 红狐（需 `REDFOX_API_KEY`）与乔木（本机微信）二选一；分析优先走**原生多模态音画直出**（仅需 FFmpeg），离线兜底保留 Whisper + Hypit；归档飞书需飞书 CLI。[配置指南](skills/bela-wechat-channel-video-download-and-analysis/references/setup-and-updates.md) |
+| `bela-tiny-png` | **默认本地零 Key 离线运行**（仅需 Python 3 + Pillow，不上传原图、不限张数）；需要云端极限压缩或 AI 主体裁切时可加 `--engine tinypng` 并配置 TinyPNG API Key。 |
 
 > 视频号下载与拆解的偏好保存在 `~/.bela-skills-config/bela-wechat-channel-video-download-and-analysis.config`，可用自然语言随时临时覆盖或重置。
 
@@ -198,7 +198,8 @@ cp -r /tmp/bela-skills/skills/bela-hand-comic .claude/skills/
 
 ## 更新记录
 
-- **2026-12-14**：完善中英文双语 README（新增 [README.en.md](./README.en.md)），整理分类总览与 AI 一句话安装指引，修复 `MIGRATION.md` 与 `skills.json` 中的旧仓库链接。
+- **2026-12-14（Skill 能力升级）**：结合最新多模态与本地工具能力升级 7 个 Skill —— `bela-tiny-png` 新增默认零 Key 本地离线引擎；`bela-wechat-channel-video-download-and-analysis` 新增原生多模态音画直出路线；`bela-hand-comic` / `bela-ip-pic` / `bela-videoframe-art` 升级通用多模态路由与看图自检闭环；`bela-jindutiao` / `bela-broll` 对齐 `HyperFrames` / 透明叠层双轨架构。
+- **2026-12-14（双语文档）**：完善中英文双语 README（新增 [README.en.md](./README.en.md)），整理分类总览与 AI 一句话安装指引，修复 `MIGRATION.md` 与 `skills.json` 中的旧仓库链接。
 - **2026-12-12**：精简为 10 个核心高频 Skill，移除已退役工作流依赖，上线按任务找 Skill 导航与案例预览（详见 [MIGRATION.md](MIGRATION.md)）。
 - **2026-12-10**：精简 `bela-video-editing` 参考资料并加入交付前看图自审门禁（Self-QA）。
 - **2026-11-15**：将全部 Skill 统一迁入 `skills/<name>/` 一层目录结构并接入 `skills.sh` 分发。

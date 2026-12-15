@@ -37,7 +37,7 @@
 - `不可变风格 DNA`：材质、线条、留白、构图骨架、图形语言
 - `允许变化`：动作、景别、道具、分格内容、主题色
 - `本镜头视觉命题`：一句话说明观众应该看懂什么
-- `执行后端`：imagegen / good-broll 方法 / gbro 拼贴 / HyperFrames / Remotion / GSAP
+- `执行后端`：通用多模态生图/改图 / 首尾帧可控图生视频 / good-broll 方法 / gbro 拼贴 / HyperFrames / Remotion / GSAP / ChatCut 原生 MG
 
 ## 5. Negative Lock
 

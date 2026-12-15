@@ -9,8 +9,9 @@
 | Good B-roll 方法 | `good-broll` | 文稿视觉化、风格词汇、场景和提示词 | 精确动画与最终视频验收 | 不强制固定人物；由本 Skill 覆盖身份与画幅规则 |
 | gbro Collage B-roll | `gbro-collage-broll` | 约 5 秒抽象隐喻、纸拼贴逐件组装、生成式视频 | 精确图层、真实 UI、需要完全可编辑的时间线 | Gate 1 隐喻 → Gate 2 静帧 → Gate 3 视频；不得跳门 |
 | gbro Collage Info | `gbro-collage-info` | P0 无人物的数字、流程、清单、对比和收敛信息动画 | 情绪独白、角色戏、假 UI | Gate 1 选段 → Gate 2 样帧 → Gate 3 HyperFrames/GSAP |
-| imagegen | `imagegen` | P1/P2 人物静帧、身份校准、风格样张、概念完成态 | 精确多镜头时间线 | 沿用已确认的图片画幅，缺项再确认。标明输入图用途，输出保存进项目；若走 ChatCut 生图须先 `read_billing` 查可用积分，零积分时直接切宿主内置 `image-generator` |
-| ChatCut 原生 MG / HyperFrames / Remotion / GSAP | 当前可用的对应 Skill | 精确时间轴、分层重排、字幕节点、可控遮挡和本地渲染 | 只需一张图或简单提示词 | 静态完成态先确认；动画结束帧与定版一致 |
+| 通用多模态生图/改图工具 | 宿主内置生图（如 `image-generator` / 原生工具）优先，其次已配置 MCP/CLI 或 ChatCut | P1/P2 人物静帧、身份校准、风格样张、多参考图概念完成态与定点局部精修 | 精确多镜头时间线与确定性数值图表 | 沿用已确认画幅，标明每张输入图用途（角色/风格/编辑目标），生成后强制看图自检；若走 ChatCut 须先 `read_billing` 查积分，零积分切宿主内置生图 |
+| 首尾帧可控图生视频 | 宿主或已配置的视频生成模型（Veo / Gemini Omni / Kling / Seedance 等） | 3–6 秒抽象隐喻、纸拼贴组装、带镜头情绪的轻动态 B-roll | 精确文字排版、长段真实软件 UI 演示 | 先确认高清静帧（及必要尾帧）再生成动态；交付前抽查首尾帧与中段，剔除畸变、黑边与串镜尾帧 |
+| HyperFrames / Remotion / GSAP / ChatCut 原生 MG | 与 `bela-video-editing` 2.0 对齐的对应 Skill 或本地工程 | 精确词级时间轴、数据/流程信息动画、透明叠层直出与可编辑图层 | 只需单张静帧或纯提示词 | 静态完成态先确认；动画结束帧与定版一致；透明叠层须验证真实 Alpha 通道 |
 
 ## 选择规则
 

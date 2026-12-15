@@ -14,7 +14,7 @@
       "name": "bela-jindutiao",
       "category": "动效与视觉",
       "title": "章节进度条",
-      "summary": "为口播或录屏做章节进度条，并决定要不要人物叠层；时间按真实口播对齐。",
+      "summary": "为口播或录屏做章节进度条与人物叠层；按真实词轴同步，支持 HyperFrames/Remotion 透明视频直出与 ChatCut/Editroom 可编辑工程双轨交付。",
       "path": "skills/bela-jindutiao/SKILL.md",
       "previousRepository": "https://github.com/belalee-ai/bela-video-editing-workflow-bundle"
     },
@@ -37,7 +37,7 @@
       "name": "bela-wechat-channel-video-download-and-analysis",
       "category": "拆解与归档",
       "title": "视频号下载与拆解",
-      "summary": "下载视频号成片，校对口播并做带图拆解，存到本地或飞书。",
+      "summary": "下载视频号成片并输出带时间码口播稿与配图拆解，优先支持原生多模态音画直出（仅需 FFmpeg），保留本地 Whisper + Hypit 离线方案，可存本地或飞书。",
       "path": "skills/bela-wechat-channel-video-download-and-analysis/SKILL.md"
     },
     {
@@ -74,7 +74,7 @@
       "name": "bela-tiny-png",
       "category": "日常实用工具",
       "title": "图片压缩",
-      "summary": "用 TinyPNG API 批量压缩、缩放及转换图片格式。",
+      "summary": "批量压缩、缩放、转换 WebP/AVIF/JPEG/PNG 并生成 16 种社媒尺寸；默认纯本地零 Key 离线免费处理，可选 TinyPNG 云端模式。",
       "path": "skills/bela-tiny-png/SKILL.md"
     }
   ]
