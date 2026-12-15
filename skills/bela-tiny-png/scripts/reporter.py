@@ -103,7 +103,7 @@ def print_summary_table(results, total_before, total_after,
     if elapsed_seconds is not None:
         extras.append(f"⏱️ 耗时 {format_duration(elapsed_seconds)}")
     if cached_hits:
-        extras.append(f"💾 缓存命中 {cached_hits} 张（节省同等数量 API 调用）")
+        extras.append(f"💾 缓存命中 {cached_hits} 张（已跳过重复处理）")
     if skipped_oversized:
         extras.append(
             f"📦 跳过超大文件 {skipped_oversized} 张"
@@ -132,7 +132,7 @@ def write_report(report_path, results, total_before, total_after,
     if elapsed_seconds is not None:
         lines.append(f"- **总耗时**：{format_duration(elapsed_seconds)}")
     if cached_hits:
-        lines.append(f"- **缓存命中**：{cached_hits} 张（节省 API 调用）")
+        lines.append(f"- **缓存命中**：{cached_hits} 张（已跳过重复处理）")
     if skipped_oversized:
         lines.append(
             f"- **跳过超大文件**：{skipped_oversized} 张"

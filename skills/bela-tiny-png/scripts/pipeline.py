@@ -22,6 +22,7 @@ from pathlib import Path
 
 import cache as cache_mod
 import heic as heic_mod
+import local_engine
 import reporter
 from presets import PRESETS
 from utils import (
@@ -242,7 +243,7 @@ def backup_originals(images, source_root):
 # ───── 主流程 ─────
 
 def run_pipeline(api_key, source_folder, output_folder, opts):
-    tinify = get_tinify()
+    engine = opts.get("engine", "local")
     dry_run = opts.get("dry_run", False)
     workers = max(1, int(opts.get("workers", 4)))
     use_cache = not opts.get("force", False)
@@ -251,10 +252,19 @@ def run_pipeline(api_key, source_folder, output_folder, opts):
     write_report = opts.get("write_report", False)
     exclude_patterns = opts.get("exclude_patterns") or []
 
-    if not dry_run:
-        validate_api_key(tinify, api_key)
+    tinify = None
+    if engine == "tinypng":
+        tinify = get_tinify()
+        if not dry_run:
+            validate_api_key(tinify, api_key)
+        else:
+            print("🧪 [Dry Run 模式 · TinyPNG 云端] 仅展示计划，不会调用 API")
     else:
-        print("🧪 [Dry Run 模式] 仅展示计划，不会调用 TinyPNG API")
+        if not dry_run:
+            local_engine.get_pillow()
+            print(f"💻 [本地离线引擎] 零 Key 免费处理，不上传原图（质量={opts.get('quality', 82)}）")
+        else:
+            print("🧪 [Dry Run 模式 · 本地离线] 仅展示计划，不会写入文件")
 
     # 准备路径
     folder = Path(source_folder).expanduser()
@@ -286,15 +296,17 @@ def run_pipeline(api_key, source_folder, output_folder, opts):
     # HEIC 检测与提示
     heic_files = [img for img in images if img.suffix.lower() in HEIC_EXTENSIONS]
     if heic_files:
-        if not heic_mod.ensure_support():
+        can_heic = heic_mod.ensure_support() or (engine == "local" and bool(shutil.which("sips")))
+        if not can_heic:
             print(f"\n{heic_mod.install_hint()}")
             print(f"   本次将跳过 {len(heic_files)} 个 HEIC 文件\n")
             images = [img for img in images if img.suffix.lower() in NATIVE_EXTENSIONS]
         else:
-            print(f"📷 发现 {len(heic_files)} 个 HEIC/HEIF 文件，将自动转 JPEG 后处理")
+            via = "pillow-heif" if heic_mod.ensure_support() else "macOS sips"
+            print(f"📷 发现 {len(heic_files)} 个 HEIC/HEIF 文件，将通过 {via} 自动转换后处理")
 
-    # 大小过滤（超过 Tinify API 单文件限制时跳过）
-    oversized = [img for img in images if is_oversized(img)]
+    # 大小过滤（仅 TinyPNG 云端受单文件 500MB 上限约束）
+    oversized = [img for img in images if is_oversized(img)] if engine == "tinypng" else []
     if oversized:
         print(f"\n📦 跳过 {len(oversized)} 个超过 {format_size(TINYPNG_MAX_FILE_SIZE)} "
               f"的文件（Tinify API 单文件上限）：")
@@ -337,17 +349,18 @@ def run_pipeline(api_key, source_folder, output_folder, opts):
         pending_jobs.append(job)
 
     if cached_hits:
-        print(f"💾 缓存命中：{cached_hits} 个任务已处理过，将跳过（节省 {cached_hits} 次 API 调用）")
+        saved_hint = f"节省 {cached_hits} 次 API 调用" if engine == "tinypng" else "跳过重复处理"
+        print(f"💾 缓存命中：{cached_hits} 个任务已处理过，将跳过（{saved_hint}）")
     if skipped_existing:
         print(f"⏭️  --no-overwrite：{skipped_existing} 个输出已存在，将跳过")
 
     if not pending_jobs:
-        print("\n🎉 所有任务都已完成（缓存命中或输出已存在），无需调用 API")
+        print("\n🎉 所有任务都已完成（缓存命中或输出已存在），无需重复处理")
         return
 
-    # 配额检查
+    # 配额检查（仅 TinyPNG 云端模式）
     monthly_used = None
-    if not dry_run:
+    if engine == "tinypng" and not dry_run:
         try:
             monthly_used = tinify.compression_count
             remaining = max(0, 500 - monthly_used)
@@ -384,7 +397,10 @@ def run_pipeline(api_key, source_folder, output_folder, opts):
             print(f"[{i}/{len(pending_jobs)}] {job['rel']}{heic_tag}")
             print(f"   → {job['output']}")
             print(f"   ops: {' → '.join(ops)}")
-        print(f"\n🧪 Dry run 完成。实际执行将消耗约 {len(pending_jobs)} 次 API 调用")
+        if engine == "tinypng":
+            print(f"\n🧪 Dry run 完成。实际执行将消耗约 {len(pending_jobs)} 次 TinyPNG API 调用")
+        else:
+            print(f"\n🧪 Dry run 完成。本地离线模式将处理 {len(pending_jobs)} 个输出（零 API 消耗）")
         return
 
     # in-place + 备份
@@ -405,7 +421,9 @@ def run_pipeline(api_key, source_folder, output_folder, opts):
             return idx, {"ok": False, "error_type": "aborted",
                          "error": "上游配额错误已中止",
                          "before": job["input"].stat().st_size}
-        return idx, process_one(tinify, job, opts, cache_obj)
+        if engine == "tinypng":
+            return idx, process_one(tinify, job, opts, cache_obj)
+        return idx, local_engine.process_one_local(job, opts, cache_obj, heic_mod, cache_mod)
 
     with ThreadPoolExecutor(max_workers=workers) as executor:
         futures = [
@@ -507,11 +525,12 @@ def run_pipeline(api_key, source_folder, output_folder, opts):
                 "ratio": 0, "status": "❌",
             })
 
-    # 配额读取最终值
-    try:
-        monthly_used = tinify.compression_count
-    except Exception:
-        pass
+    # 配额读取最终值（仅 TinyPNG 云端）
+    if engine == "tinypng" and tinify is not None:
+        try:
+            monthly_used = tinify.compression_count
+        except Exception:
+            pass
 
     elapsed_total = time.time() - start_time
     reporter.print_summary_table(

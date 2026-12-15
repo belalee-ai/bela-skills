@@ -67,17 +67,27 @@ def show_config():
     from cache import CACHE_PATH, load_cache, stats
     from utils import format_size
     from heic import ensure_support
+    import local_engine
+    import shutil
 
     print("📊 bela-tiny-png 配置概览")
     print("─" * 56)
 
-    # API key
+    # 本地离线引擎（默认）
+    if local_engine.has_pillow():
+        avif_ok = "支持" if local_engine.has_avif_support() else "未启用（可装 pillow-avif-plugin）"
+        print(f"💻 本地离线引擎   ✅ 可用（默认模式，零 Key、不上传、不限张数；AVIF：{avif_ok}）")
+    else:
+        print("💻 本地离线引擎   ⚠️  缺少 Pillow（pip install pillow --break-system-packages）")
+
+    # API key（可选 TinyPNG 云端模式）
+    print()
     key = load_api_key()
     if key:
-        print(f"🔑 API key      ✅ {mask_key(key)}")
+        print(f"☁️ TinyPNG Key  ✅ {mask_key(key)}（加 --engine tinypng 启用）")
         print(f"   配置文件     {API_CONFIG_PATH}")
     else:
-        print("🔑 API key      ⚠️  未配置")
+        print("☁️ TinyPNG Key  ℹ️  未配置（本地模式无需配置；仅用 --engine tinypng 时需要）")
         print(f"   预期位置     {API_CONFIG_PATH}")
 
     # 缓存
@@ -95,6 +105,8 @@ def show_config():
     print()
     if ensure_support():
         print("📷 HEIC/HEIF    ✅ 可用（pillow-heif 已安装）")
+    elif shutil.which("sips"):
+        print("📷 HEIC/HEIF    ✅ 本地模式可用（macOS 系统自带 sips 回退）")
     else:
         print("📷 HEIC/HEIF    ⚠️  未启用")
         print("   开启方法     pip install pillow pillow-heif --break-system-packages")

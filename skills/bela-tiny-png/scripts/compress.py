@@ -71,7 +71,7 @@ from pipeline import run_pipeline
 def build_parser():
     parser = argparse.ArgumentParser(
         prog="compress.py",
-        description="bela-tiny-png: TinyPNG 批量图片处理工具",
+        description="bela-tiny-png: 批量图片压缩与多平台尺寸工具（默认本地离线，可选 TinyPNG 云端）",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="使用 --list-presets 查看所有内置社交平台预设；--show-config 查看当前配置。",
     )
@@ -91,7 +91,7 @@ def build_parser():
     g_tools.add_argument("--list-presets", action="store_true",
                          help="列出所有内置预设和组合包")
     g_tools.add_argument("--dry-run", action="store_true",
-                         help="预演模式：仅列出将要执行的任务，不调用 API")
+                         help="预演模式：仅列出将要执行的任务，不写入文件也不调用 API")
 
     # ───── 输出 ─────
     g_out = parser.add_argument_group("输出")
@@ -126,7 +126,7 @@ def build_parser():
     g_conv = parser.add_argument_group("格式转换")
     g_conv.add_argument(
         "--convert",
-        help="目标格式：webp/avif/jpeg/png/auto，可逗号多选（每种 = 1 次 API 调用）",
+        help="目标格式：webp/avif/jpeg/png/auto，可逗号多选（云端模式每种 = 1 次 API 调用）",
     )
     g_conv.add_argument(
         "--background",
@@ -138,6 +138,17 @@ def build_parser():
     g_pres.add_argument(
         "--preserve",
         help="保留字段：copyright/creation/location，可逗号多选或写 'all'",
+    )
+
+    # ───── 引擎与质量 ─────
+    g_eng = parser.add_argument_group("处理引擎（默认本地离线）")
+    g_eng.add_argument(
+        "--engine", choices=["local", "tinypng"], default="local",
+        help="处理引擎：local=本地零 Key 离线压缩（默认，免费不上传）；tinypng=TinyPNG 云端 API",
+    )
+    g_eng.add_argument(
+        "--quality", type=int, default=82, metavar="1-100",
+        help="本地引擎有损质量（1-100，默认 82；仅 --engine local 生效）",
     )
 
     # ───── 性能 / 缓存 / 过滤 ─────
@@ -222,9 +233,12 @@ def validate_args(args):
     # 解析 exclude
     exclude_patterns = parse_exclude_arg(args.exclude) if args.exclude else []
 
-    # workers 范围
+    # workers 与 quality 范围
     if args.workers < 1 or args.workers > 16:
         print(f"❌ --workers 必须在 1-16 之间，当前 {args.workers}")
+        sys.exit(7)
+    if args.quality < 1 or args.quality > 100:
+        print(f"❌ --quality 必须在 1-100 之间，当前 {args.quality}")
         sys.exit(7)
 
     # background 仅在 convert 时有意义
@@ -253,6 +267,8 @@ def validate_args(args):
             print(f"ℹ️  --convert 未指定 --output，自动使用：{args.output}")
 
     return {
+        "engine": args.engine,
+        "quality": args.quality,
         "preset_names": preset_names,
         "convert_mimes": convert_mimes,
         "preserve_fields": preserve_fields,
@@ -319,19 +335,22 @@ def main():
     # 先校验参数（让用户优先看到参数错误）
     opts = validate_args(args)
 
-    # 再检查 API key（dry-run 不需要）
-    api_key = load_api_key()
-    if not api_key and not args.dry_run:
-        print(f"⚠️  未在 {API_CONFIG_PATH} 找到 API key 配置")
-        print("\n🔑 请按以下步骤获取 TinyPNG API key：")
-        print("   1️⃣  打开 👉 https://tinypng.com/developers")
-        print("   2️⃣  填写姓名 + 邮箱，点击 Get your API key")
-        print("   3️⃣  收邮件 → 点击邮件中的链接复制 API key")
-        print("\n获取后用以下命令保存：")
-        print(f"   python3 {sys.argv[0]} --set-api-key YOUR_KEY")
-        sys.exit(4)
+    # 仅 TinyPNG 云端模式需要 API key（local 与 dry-run 均无需 Key）
+    api_key = None
+    if opts["engine"] == "tinypng":
+        api_key = load_api_key()
+        if not api_key and not args.dry_run:
+            print(f"⚠️  未在 {API_CONFIG_PATH} 找到 API key 配置")
+            print("   💡 如果不需要云端压缩，直接去掉 --engine tinypng 即可免费本地离线运行。")
+            print("\n🔑 如需使用 TinyPNG 云端模式，请按以下步骤获取 API key：")
+            print("   1️⃣  打开 👉 https://tinypng.com/developers")
+            print("   2️⃣  填写姓名 + 邮箱，点击 Get your API key")
+            print("   3️⃣  收邮件 → 点击邮件中的链接复制 API key")
+            print("\n获取后用以下命令保存：")
+            print(f"   python3 {sys.argv[0]} --set-api-key YOUR_KEY")
+            sys.exit(4)
 
-    run_pipeline(api_key or "DRY_RUN_NO_KEY", args.folder, args.output, opts)
+    run_pipeline(api_key or "LOCAL_OR_DRY_RUN", args.folder, args.output, opts)
 
 
 if __name__ == "__main__":

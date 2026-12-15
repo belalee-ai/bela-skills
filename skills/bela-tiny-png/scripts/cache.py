@@ -65,6 +65,11 @@ def operation_signature(opts):
     相同参数组合 → 相同签名 → 可命中缓存。
     """
     parts = []
+    engine = opts.get("engine", "local")
+    if engine == "local":
+        parts.append(f"e=local(q={opts.get('quality', 82)})")
+    else:
+        parts.append("e=tinypng")
     if opts.get("resize_method"):
         w = opts.get("width") or "_"
         h = opts.get("height") or "_"
@@ -90,13 +95,21 @@ def is_cached(cache, key, output_path=None):
     """
     命中条件：
     - key 在缓存中
-    - 如果指定了 output_path，要求该路径仍然存在（否则缓存视为过期）
+    - 如果指定了 output_path，要求该目标路径与缓存输出路径一致且文件仍然存在（切到新输出目录时不会误跳过）
     """
     entry = cache.get("entries", {}).get(key)
     if not entry:
         return False
     if output_path is not None:
-        if not Path(entry.get("output_path", "")).exists():
+        cached_path = entry.get("output_path", "")
+        if not cached_path:
+            return False
+        try:
+            target = Path(output_path).resolve()
+            recorded = Path(cached_path).resolve()
+        except OSError:
+            return False
+        if target != recorded or not target.exists():
             return False
     return True
 
